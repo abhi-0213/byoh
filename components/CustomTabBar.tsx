@@ -3,7 +3,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type TabBarProps = {
@@ -39,9 +38,13 @@ const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
 
 export function CustomTabBar({ state, descriptors, navigation }: TabBarProps) {
   const insets = useSafeAreaInsets();
+  const wrapStyle = StyleSheet.flatten([
+    styles.wrap,
+    { paddingBottom: Math.max(insets.bottom, 12) },
+  ]);
 
   return (
-    <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 12) }]}>
+    <View style={wrapStyle}>
       <BlurView intensity={Platform.OS === 'web' ? 40 : 70} tint="light" style={styles.bar}>
         {state.routes.map((route, index) => {
           const focused = state.index === index;
@@ -65,47 +68,30 @@ export function CustomTabBar({ state, descriptors, navigation }: TabBarProps) {
             }
           };
 
+          const itemInnerStyle = StyleSheet.flatten([
+            styles.itemInner,
+            focused ? styles.itemActive : null,
+          ]);
+          const labelStyle = StyleSheet.flatten([
+            styles.label,
+            focused ? styles.labelActive : null,
+          ]);
+
           return (
-            <TabItem
-              key={route.key}
-              focused={focused}
-              label={label}
-              icon={iconName}
-              outlineIcon={outlineName}
-              onPress={onPress}
-            />
+            <Pressable key={route.key} onPress={onPress} style={styles.item}>
+              <View style={itemInnerStyle}>
+                <Ionicons
+                  name={focused ? iconName : outlineName}
+                  size={20}
+                  color={focused ? colors.white : colors.ink}
+                />
+                <Text style={labelStyle}>{label}</Text>
+              </View>
+            </Pressable>
           );
         })}
       </BlurView>
     </View>
-  );
-}
-
-function TabItem({
-  focused,
-  label,
-  icon,
-  outlineIcon,
-  onPress,
-}: {
-  focused: boolean;
-  label: string;
-  icon: keyof typeof Ionicons.glyphMap;
-  outlineIcon: keyof typeof Ionicons.glyphMap;
-  onPress: () => void;
-}) {
-  const anim = useAnimatedStyle(() => ({
-    transform: [{ scale: withSpring(focused ? 1 : 0.96, { damping: 16 }) }],
-    opacity: withSpring(focused ? 1 : 0.55),
-  }));
-
-  return (
-    <Pressable onPress={onPress} style={styles.item}>
-      <Animated.View style={[styles.itemInner, focused && styles.itemActive, anim]}>
-        <Ionicons name={focused ? icon : outlineIcon} size={20} color={focused ? colors.white : colors.ink} />
-        <Text style={[styles.label, focused && styles.labelActive]}>{label}</Text>
-      </Animated.View>
-    </Pressable>
   );
 }
 
@@ -134,9 +120,13 @@ const styles = StyleSheet.create({
     gap: 2,
     paddingVertical: 10,
     borderRadius: radii.lg,
+    opacity: 0.55,
+    transform: [{ scale: 0.96 }],
   },
   itemActive: {
     backgroundColor: colors.pine,
+    opacity: 1,
+    transform: [{ scale: 1 }],
   },
   label: {
     fontFamily: fonts.bodyMedium,

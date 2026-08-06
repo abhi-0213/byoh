@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 export const colors = {
   ink: '#0C1210',
   inkSoft: '#1A2420',
@@ -48,18 +50,28 @@ export const fonts = {
 } as const;
 
 export const shadows = {
-  soft: {
-    shadowColor: '#0C1210',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.08,
-    shadowRadius: 24,
-    elevation: 4,
-  },
-  lift: {
-    shadowColor: '#0C1210',
-    shadowOffset: { width: 0, height: 16 },
-    shadowOpacity: 0.12,
-    shadowRadius: 32,
-    elevation: 8,
-  },
+  soft: Platform.select({
+    web: {
+      boxShadow: '0px 8px 24px rgba(12, 18, 16, 0.08)',
+    },
+    default: {
+      shadowColor: '#0C1210',
+      shadowOffset: { width: 0, height: 8 },
+      shadowOpacity: 0.08,
+      shadowRadius: 24,
+      elevation: 4,
+    },
+  }),
+  lift: Platform.select({
+    web: {
+      boxShadow: '0px 16px 32px rgba(12, 18, 16, 0.12)',
+    },
+    default: {
+      shadowColor: '#0C1210',
+      shadowOffset: { width: 0, height: 16 },
+      shadowOpacity: 0.12,
+      shadowRadius: 32,
+      elevation: 8,
+    },
+  }),
 } as const;

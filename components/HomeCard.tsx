@@ -17,19 +17,28 @@ type Props = {
 export function HomeCard({ home, index = 0, compact = false }: Props) {
   const { isSaved, toggleSaved } = useSaved();
   const saved = isSaved(home.id);
+  const wrapStyle = StyleSheet.flatten([
+    styles.wrap,
+    compact ? styles.compactWrap : null,
+    shadows.soft,
+  ]);
+  const imageWrapStyle = StyleSheet.flatten([
+    styles.imageWrap,
+    compact ? styles.compactImage : null,
+  ]);
 
   return (
     <Animated.View
       entering={FadeInUp.delay(80 * index).duration(550).springify()}
-      style={[styles.wrap, compact && styles.compactWrap, shadows.soft]}
+      style={wrapStyle}
     >
-      <View style={[styles.imageWrap, compact && styles.compactImage]}>
+      <View style={imageWrapStyle}>
         <Link href={`/home/${home.id}`} asChild>
-          <Pressable style={StyleSheet.absoluteFill}>
+          <Pressable style={styles.imagePress}>
             <Image source={{ uri: home.image }} style={styles.image} contentFit="cover" transition={400} />
           </Pressable>
         </Link>
-        <View style={styles.tag} pointerEvents="none">
+        <View style={styles.tag}>
           <Text style={styles.tagText}>{home.tag}</Text>
         </View>
         <Pressable
@@ -92,6 +101,9 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
+  imagePress: {
+    ...StyleSheet.absoluteFill,
+  },
   tag: {
     position: 'absolute',
     left: 14,
@@ -100,6 +112,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: radii.pill,
+    pointerEvents: 'none',
   },
   tagText: {
     color: colors.white,

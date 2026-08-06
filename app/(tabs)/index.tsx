@@ -28,7 +28,8 @@ export default function DiscoverScreen() {
   const { width } = useWindowDimensions();
   const [destination, setDestination] = useState('All');
   const scrollX = useSharedValue(0);
-  const cardWidth = Math.min(width - 40, 420);
+  const safeWidth = width > 0 ? width : 390;
+  const cardWidth = Math.min(safeWidth - 40, 420);
 
   const featured = homes.slice(0, 4);
   const filtered = useMemo(

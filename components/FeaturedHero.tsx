@@ -19,7 +19,8 @@ type Props = {
 
 export function FeaturedHero({ home, index, scrollX }: Props) {
   const { width } = useWindowDimensions();
-  const cardWidth = Math.min(width - 40, 420);
+  const safeWidth = width > 0 ? width : 390;
+  const cardWidth = Math.min(safeWidth - 40, 420);
 
   const animatedStyle = useAnimatedStyle(() => {
     const input = [(index - 1) * cardWidth, index * cardWidth, (index + 1) * cardWidth];
@@ -31,7 +32,7 @@ export function FeaturedHero({ home, index, scrollX }: Props) {
   return (
     <Animated.View style={[{ width: cardWidth }, animatedStyle]}>
       <Link href={`/home/${home.id}`} asChild>
-        <Pressable style={[styles.card, { width: cardWidth - 12 }]}>
+        <Pressable style={StyleSheet.flatten([styles.card, { width: cardWidth - 12 }])}>
           <Image source={{ uri: home.image }} style={styles.image} contentFit="cover" transition={500} />
           <LinearGradient
             colors={['transparent', 'rgba(12,18,16,0.15)', 'rgba(12,18,16,0.82)']}

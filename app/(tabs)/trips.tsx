@@ -45,7 +45,7 @@ export default function TripsScreen() {
             <Animated.View
               key={trip.id}
               entering={FadeInUp.delay(index * 90).springify()}
-              style={[styles.card, shadows.soft]}
+              style={StyleSheet.flatten([styles.card, shadows.soft])}
             >
               <Image source={{ uri: trip.image }} style={styles.image} contentFit="cover" />
               <View style={styles.meta}>
