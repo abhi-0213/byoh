@@ -29,7 +29,11 @@ html, body, #root {
   color: #fafafa;
 }
 body {
-  overflow: hidden;
+  overflow: auto;
   font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+#root {
+  min-height: 100%;
+  display: flex;
 }
 `;

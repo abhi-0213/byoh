@@ -5,9 +5,10 @@ import { Screen } from '@/components/Screen';
 import { useIsDesktop } from '@/layout';
 import { colors, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+/** Mirrors frontend/app/(dashboard)/home/page.tsx */
 export default function HomeScreen() {
   const desktop = useIsDesktop();
 
@@ -21,31 +22,12 @@ export default function HomeScreen() {
               <Ionicons name="grid-outline" size={18} color={colors.foreground} />
             </Pressable>
           </View>
-        ) : (
-          <View style={styles.desktopTop}>
-            <View>
-              <Text style={styles.kicker}>Home hub</Text>
-              <Text style={styles.hello}>What would you like to do today?</Text>
-            </View>
-            <Pressable style={styles.desktopBtn} onPress={() => router.push('/projects/new')}>
-              <Ionicons name="add" size={18} color={colors.white} />
-              <Text style={styles.desktopBtnText}>New project</Text>
-            </Pressable>
-          </View>
-        )}
+        ) : null}
 
-        {!desktop ? (
-          <>
-            <Text style={styles.hello}>What would you like to do today?</Text>
-            <Text style={styles.sub}>
-              Wenestu — your AI Architect, Civil Engineer, Interior Designer & Project Manager.
-            </Text>
-          </>
-        ) : (
-          <Text style={styles.sub}>
-            Wenestu — your AI Architect, Civil Engineer, Interior Designer & Project Manager.
-          </Text>
-        )}
+        <Text style={styles.hello}>What would you like to do today?</Text>
+        <Text style={styles.sub}>
+          Wenestu — your AI Architect, Civil Engineer, Interior Designer & Project Manager in one.
+        </Text>
 
         <View style={[styles.reminder, desktop && styles.reminderWide]}>
           <Ionicons name="notifications" size={18} color={colors.warning} />
@@ -57,25 +39,25 @@ export default function HomeScreen() {
 
         <View style={[styles.grid, desktop && styles.gridDesktop]}>
           <ActionCard
-            href="/(tabs)/companion"
+            href="/companion"
             title="AI Companion Hub"
-            description="21 modules to avoid costly mistakes"
-            icon="sparkles"
-            colors={['#4f46e5', '#7c3aed']}
+            description="21 intelligent modules to avoid costly construction mistakes"
+            icon="hardware-chip"
+            colors={['#4f46e5', '#6d28d9']}
             wide={desktop}
           />
           <ActionCard
             href="/projects/new"
             title="Create New Home"
-            description="Guided wizard + roadmap"
+            description="Start a guided wizard — auto-generates your construction roadmap"
             icon="home"
-            colors={['#6366f1', '#8b5cf6']}
+            colors={['#6366f1', '#7c3aed']}
             wide={desktop}
           />
           <ActionCard
-            href="/(tabs)/projects"
-            title="Continue Project"
-            description="Pick up your build"
+            href="/projects"
+            title="Continue Existing Project"
+            description="Pick up where you left off on your build"
             icon="folder-open"
             colors={['#3b82f6', '#06b6d4']}
             wide={desktop}
@@ -83,35 +65,52 @@ export default function HomeScreen() {
           <ActionCard
             href="/companion/forgetting"
             title="What Am I Forgetting?"
-            description="EV charging, conduits…"
+            description="Proactive checklist — internet conduits, EV charging, waterproofing…"
             icon="bulb"
-            colors={['#fbbf24', '#f59e0b']}
-            wide={desktop}
-          />
-          <ActionCard
-            href="/(tabs)/vendors"
-            title="Nearby Vendors"
-            description="Verified pros near you"
-            icon="people"
-            colors={['#059669', '#0d9488']}
+            colors={['#fbbf24', '#eab308']}
             wide={desktop}
           />
           <ActionCard
             href="/inspiration"
             title="Dream Gallery"
-            description="Inspiration by room & style"
+            description="Pinterest-style inspiration for every room and style"
             icon="images"
             colors={['#ec4899', '#f43f5e']}
             wide={desktop}
           />
           <ActionCard
-            href="/categories"
-            title="Categories"
-            description="Flooring to solar"
-            icon="layers"
-            colors={['#8b5cf6', '#6366f1']}
+            href="/projects/new"
+            title="Estimate Construction Cost"
+            description="Choose specific services for a focused estimate"
+            icon="calculator"
+            colors={['#f59e0b', '#ea580c']}
             wide={desktop}
           />
+          <ActionCard
+            href="/vendors"
+            title="Find Professionals"
+            description="Smart vendor recommendations by stage and budget"
+            icon="people"
+            colors={['#059669', '#0d9488']}
+            wide={desktop}
+          />
+          <ActionCard
+            href="/categories"
+            title="Knowledge Center"
+            description="Learn materials, permissions, and avoid common mistakes"
+            icon="sparkles"
+            colors={['#a855f7', '#d946ef']}
+            wide={desktop}
+          />
+        </View>
+
+        <View style={styles.footerNote}>
+          <Text style={styles.footerText}>
+            Every feature answers one question:{' '}
+            <Link href="/companion" style={styles.footerLink}>
+              How can we help you avoid expensive mistakes?
+            </Link>
+          </Text>
         </View>
       </Screen>
     </Atmosphere>
@@ -125,23 +124,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: spacing.lg,
   },
-  desktopTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-end',
-    marginBottom: spacing.md,
-    gap: 16,
-  },
-  desktopBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: colors.primaryStrong,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderRadius: radii.md,
-  },
-  desktopBtnText: { color: colors.white, fontWeight: '700' },
   iconBtn: {
     width: 40,
     height: 40,
@@ -151,14 +133,6 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  kicker: {
-    color: colors.primary,
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
-    textTransform: 'uppercase',
-    marginBottom: 6,
   },
   hello: {
     color: colors.foreground,
@@ -191,4 +165,15 @@ const styles = StyleSheet.create({
   reminderBody: { color: colors.muted, fontSize: 12, marginTop: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   gridDesktop: { gap: 16 },
+  footerNote: {
+    marginTop: spacing.xl,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: 'rgba(24,24,27,0.5)',
+    padding: spacing.md,
+    alignItems: 'center',
+  },
+  footerText: { color: colors.muted, fontSize: 13, textAlign: 'center', lineHeight: 20 },
+  footerLink: { color: colors.primary, fontWeight: '600', textDecorationLine: 'underline' },
 });

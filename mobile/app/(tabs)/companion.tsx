@@ -43,7 +43,7 @@ export default function CompanionScreen() {
               onPress={() => {
                 if (mod.id === 'forgetting') router.push('/companion/forgetting');
                 else if (mod.id === 'dream') router.push('/inspiration');
-                else if (mod.scope === 'global') router.push('/(tabs)/projects');
+                else if (mod.scope === 'global') router.push('/projects');
                 else router.push('/projects/1');
               }}
             >

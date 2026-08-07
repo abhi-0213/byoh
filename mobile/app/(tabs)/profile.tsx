@@ -1,10 +1,12 @@
 import { Atmosphere } from '@/components/Atmosphere';
 import { BrandMark } from '@/components/BrandMark';
 import { Screen } from '@/components/Screen';
+import { useAuth } from '@/auth';
 import { useIsDesktop } from '@/layout';
 import { colors, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 const rows = [
   { icon: 'person-outline' as const, label: 'Account', hint: 'Name, phone, city' },
@@ -15,6 +17,7 @@ const rows = [
 
 export default function ProfileScreen() {
   const desktop = useIsDesktop();
+  const { signOut } = useAuth();
 
   return (
     <Atmosphere>
@@ -43,6 +46,16 @@ export default function ProfileScreen() {
             </View>
           ))}
         </View>
+
+        <Pressable
+          style={styles.signOut}
+          onPress={() => {
+            signOut();
+            router.replace('/');
+          }}
+        >
+          <Text style={styles.signOutText}>Sign out</Text>
+        </Pressable>
       </Screen>
     </Atmosphere>
   );
@@ -99,4 +112,15 @@ const styles = StyleSheet.create({
   },
   label: { color: colors.foreground, fontWeight: '700', fontSize: 15 },
   hint: { color: colors.muted, fontSize: 12, marginTop: 2 },
+  signOut: {
+    marginTop: spacing.xl,
+    alignSelf: 'flex-start',
+    paddingVertical: 12,
+    paddingHorizontal: 18,
+    borderRadius: radii.md,
+    borderWidth: 1,
+    borderColor: 'rgba(239,68,68,0.35)',
+    backgroundColor: 'rgba(239,68,68,0.1)',
+  },
+  signOutText: { color: '#f87171', fontWeight: '700', fontSize: 14 },
 });

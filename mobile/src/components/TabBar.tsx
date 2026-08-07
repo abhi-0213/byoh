@@ -21,10 +21,13 @@ type TabBarProps = {
   };
 };
 
+/** Same icons/order as frontend AppShell navItems */
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
   home: 'home',
-  companion: 'sparkles',
-  projects: 'folder',
+  companion: 'hardware-chip',
+  projects: 'grid',
+  inspiration: 'images',
+  categories: 'sparkles',
   vendors: 'people',
   profile: 'person',
 };
@@ -45,6 +48,7 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
     }
   };
 
+  // Desktop: full sidebar like byoh-web AppSidebar
   if (desktop) {
     return (
       <View style={styles.sidebar}>
@@ -56,7 +60,7 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
             const focused = state.index === index;
             const label = descriptors[route.key]?.options.title ?? route.name;
             const icon = icons[route.name] ?? 'ellipse';
-            const outline = `${icon}-outline` as keyof typeof Ionicons.glyphMap;
+            const outline = `${String(icon)}-outline` as keyof typeof Ionicons.glyphMap;
             return (
               <Pressable
                 key={route.key}
@@ -80,29 +84,34 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
             );
           })}
         </View>
-        <Text style={styles.sidebarFoot}>Wenestu — AI home companion</Text>
+        <Text style={styles.sidebarFoot}>Wenestu — your AI home companion</Text>
       </View>
     );
   }
 
+  // Mobile: first 5 tabs like web MobileBottomNav
+  const mobileRoutes = state.routes.slice(0, 5);
+
   return (
-    <View style={StyleSheet.flatten([styles.wrap, { paddingBottom: Math.max(insets.bottom, 10) }])}>
+    <View style={StyleSheet.flatten([styles.wrap, { paddingBottom: Math.max(insets.bottom, 8) }])}>
       <BlurView intensity={Platform.OS === 'web' ? 30 : 60} tint="dark" style={styles.bar}>
-        {state.routes.map((route, index) => {
+        {mobileRoutes.map((route) => {
+          const index = state.routes.findIndex((r) => r.key === route.key);
           const focused = state.index === index;
           const label = descriptors[route.key]?.options.title ?? route.name;
           const icon = icons[route.name] ?? 'ellipse';
-          const outline = `${icon}-outline` as keyof typeof Ionicons.glyphMap;
+          const outline = `${String(icon)}-outline` as keyof typeof Ionicons.glyphMap;
           return (
             <Pressable key={route.key} style={styles.item} onPress={() => onPress(route, focused)}>
-              <View style={StyleSheet.flatten([styles.inner, focused ? styles.innerActive : null])}>
+              <View style={styles.inner}>
                 <Ionicons
                   name={focused ? icon : outline}
-                  size={18}
-                  color={focused ? colors.white : colors.muted}
+                  size={20}
+                  color={focused ? colors.primary : colors.muted}
                 />
                 <Text
                   style={StyleSheet.flatten([styles.label, focused ? styles.labelActive : null])}
+                  numberOfLines={1}
                 >
                   {label}
                 </Text>
@@ -116,30 +125,31 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
 }
 
 const styles = StyleSheet.create({
-  // Mobile bottom bar
-  wrap: { position: 'absolute', left: 14, right: 14, bottom: 0, zIndex: 20 },
+  wrap: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: 20,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
   bar: {
     flexDirection: 'row',
-    borderRadius: radii.xl,
-    overflow: 'hidden',
-    padding: 6,
-    backgroundColor: 'rgba(24,24,27,0.85)',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.border,
+    backgroundColor: 'rgba(9,9,11,0.92)',
+    paddingTop: 6,
+    paddingHorizontal: 4,
   },
   item: { flex: 1 },
   inner: {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 2,
-    paddingVertical: 8,
-    borderRadius: radii.md,
+    paddingVertical: 6,
   },
-  innerActive: { backgroundColor: colors.primaryStrong },
-  label: { color: colors.muted, fontSize: 10, fontWeight: '600' },
-  labelActive: { color: colors.white },
+  label: { color: colors.muted, fontSize: 9, fontWeight: '600' },
+  labelActive: { color: colors.primary },
 
-  // Desktop sidebar
   sidebar: {
     position: 'absolute',
     left: 0,
@@ -153,15 +163,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.lg,
     zIndex: 30,
   },
-  sidebarBrand: {
-    paddingHorizontal: spacing.lg,
-    marginBottom: spacing.xl,
-  },
-  sidebarNav: {
-    flex: 1,
-    paddingHorizontal: spacing.sm,
-    gap: 4,
-  },
+  sidebarBrand: { paddingHorizontal: spacing.lg, marginBottom: spacing.xl },
+  sidebarNav: { flex: 1, paddingHorizontal: spacing.sm, gap: 4 },
   sideItem: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -170,17 +173,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: radii.md,
   },
-  sideItemActive: {
-    backgroundColor: colors.primaryMuted,
-  },
-  sideLabel: {
-    color: colors.muted,
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  sideLabelActive: {
-    color: colors.primary,
-  },
+  sideItemActive: { backgroundColor: colors.primaryMuted },
+  sideLabel: { color: colors.muted, fontSize: 14, fontWeight: '600' },
+  sideLabelActive: { color: colors.primary },
   sidebarFoot: {
     color: colors.muted,
     fontSize: 11,

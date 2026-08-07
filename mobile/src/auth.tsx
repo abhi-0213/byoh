@@ -11,18 +11,20 @@ type AuthContextValue = {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [token, setToken] = useState(DEV_TOKEN);
-  const [isGuest, setIsGuest] = useState(false);
+  // Mirror web: start signed-out until Sign In / Sign Up
+  const [isGuest, setIsGuest] = useState(true);
+  const [token, setToken] = useState('');
 
   const value = useMemo(
     () => ({
-      token,
+      token: token || DEV_TOKEN,
       isGuest,
       enterApp: () => {
         setToken(DEV_TOKEN);
         setIsGuest(false);
       },
       signOut: () => {
+        setToken('');
         setIsGuest(true);
       },
     }),
