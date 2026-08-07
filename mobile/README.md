@@ -25,6 +25,23 @@ npm run ios      # or android / web
 npm run typecheck
 ```
 
+### Windows + iPhone (Expo Go)
+
+Tunnel needs `@expo/ngrok` (already in `devDependencies`). Do **not** rely on a global install:
+
+```powershell
+cd mobile
+npm install
+npx expo start --tunnel
+```
+
+Then scan the QR in Expo Go. If tunnel still fails, use the same Wi‑Fi and:
+
+```powershell
+npx expo start --lan
+```
+
+Allow Node.js through Windows Firewall when prompted.
 Set `EXPO_PUBLIC_API_URL` to your FastAPI base (default web uses `http://localhost:8000/api/v1`) when wiring live APIs.
 
 ## Screens
