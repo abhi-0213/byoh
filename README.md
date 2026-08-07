@@ -11,6 +11,7 @@ BYOH is **not** a contractor marketplace or real estate platform. It's a constru
 | Layer | Technology |
 |-------|-----------|
 | Frontend | Next.js 15+, React 19, TypeScript, Tailwind CSS, shadcn/ui-style components, Framer Motion, React Hook Form, Zod, TanStack Query |
+| Mobile | Expo 57 + React Native + TypeScript (iOS & Android) — see `/mobile` |
 | Backend | Python, FastAPI, SQLAlchemy, PostgreSQL |
 | Auth | Clerk |
 | Storage | AWS S3 (configured, not yet integrated) |
@@ -23,6 +24,7 @@ BYOH is **not** a contractor marketplace or real estate platform. It's a constru
 
 ```
 byoh/
+├── mobile/                   # Expo React Native app (iOS & Android)
 ├── frontend/                 # Next.js application
 │   ├── app/                  # App Router pages
 │   │   ├── (dashboard)/      # Protected dashboard routes
@@ -53,6 +55,13 @@ byoh/
 └── README.md
 ```
 
+### Mobile app
+
+```bash
+cd mobile && npm install && npm run ios   # or android / web
+```
+
+See [`mobile/README.md`](mobile/README.md) for screens (Wenestu companion, projects, vendors, forgetting checklist) that mirror the web app.
 ---
 
 ## Database Schema
