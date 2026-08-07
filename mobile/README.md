@@ -12,10 +12,11 @@ Construction planning platform (not rentals):
 
 ## Stack
 
-- Expo SDK 57 + React Native + TypeScript
+- Expo SDK **54** + React Native + TypeScript (matches App Store Expo Go)
 - Expo Router
 - Design tokens mirrored from `frontend/app/globals.css` (indigo/violet, dark-first)
 
+> **Why SDK 54?** App Store Expo Go often lags the latest SDK. SDK 57 projects show “Project is incompatible — update the app” even when Expo Go is up to date.
 ## Run
 
 ```bash
