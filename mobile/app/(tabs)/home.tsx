@@ -70,11 +70,18 @@ export default function HomeScreen() {
             colors={['#059669', '#0d9488']}
           />
           <ActionCard
+            href="/inspiration"
+            title="Dream Gallery"
+            description="Inspiration by room & style"
+            icon="images"
+            colors={['#ec4899', '#f43f5e']}
+          />
+          <ActionCard
             href="/categories"
             title="Categories"
             description="Flooring to solar"
             icon="layers"
-            colors={['#ec4899', '#f43f5e']}
+            colors={['#8b5cf6', '#6366f1']}
           />
         </View>
       </ScrollView>

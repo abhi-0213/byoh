@@ -7,6 +7,22 @@ export type ConstructionStage =
 
 export type ProjectScope = 'full_build' | 'partial_work';
 
+export type UserRole = 'customer' | 'vendor' | 'admin';
+
+export interface User {
+  id: number;
+  clerk_id: string;
+  email: string;
+  first_name?: string;
+  last_name?: string;
+  phone?: string;
+  city?: string;
+  avatar_url?: string;
+  role: UserRole;
+  is_active: boolean;
+  created_at: string;
+}
+
 export interface Project {
   id: number;
   name: string;
@@ -27,6 +43,8 @@ export interface Category {
   description: string;
   estimated_cost_min: number;
   estimated_cost_max: number;
+  hero_image?: string;
+  is_active?: boolean;
 }
 
 export interface Vendor {
@@ -43,6 +61,12 @@ export interface Vendor {
   bio?: string;
   verification_status: 'pending' | 'verified' | 'rejected';
   categories: string[];
+  services?: Array<{ id: number; category_id: number; category_name?: string }>;
+}
+
+export interface PaginatedResponse<T> {
+  items: T[];
+  total: number;
 }
 
 export interface CompanionModule {

@@ -1,10 +1,11 @@
 import { Atmosphere } from '@/components/Atmosphere';
 import { BrandMark } from '@/components/BrandMark';
+import { useAuth } from '@/auth';
 import { colors, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const features = [
@@ -15,29 +16,46 @@ const features = [
 
 export default function LandingScreen() {
   const insets = useSafeAreaInsets();
+  const { enterApp } = useAuth();
+  const { width } = useWindowDimensions();
+  const isWide = Platform.OS === 'web' && width >= 900;
+
+  const enter = () => {
+    enterApp();
+    router.replace('/(tabs)/home');
+  };
 
   return (
     <Atmosphere>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: insets.bottom + 40, paddingHorizontal: spacing.lg }}>
+      <ScrollView
+        contentContainerStyle={{
+          paddingTop: insets.top + 20,
+          paddingBottom: insets.bottom + 40,
+          paddingHorizontal: spacing.lg,
+          maxWidth: isWide ? 960 : undefined,
+          width: '100%',
+          alignSelf: 'center',
+        }}
+      >
         <BrandMark size="lg" />
-        <Text style={styles.kicker}>Construction planning, not just a marketplace</Text>
+        <Text style={styles.kicker}>One codebase · iOS · Android · Web</Text>
         <Text style={styles.hero}>
           Build your own home with AI that prevents costly mistakes.
         </Text>
         <Text style={styles.sub}>
-          BYOH helps Indian homeowners design, estimate, plan and complete builds — Wenestu advises, verified vendors execute.
+          BYOH is a construction planning platform — Wenestu advises, verified vendors execute. Same product on phone and desktop.
         </Text>
 
-        <Pressable onPress={() => router.replace('/(tabs)/home')} style={styles.ctaWrap}>
+        <Pressable onPress={enter} style={[styles.ctaWrap, isWide && { maxWidth: 320 }]}>
           <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.cta}>
             <Text style={styles.ctaText}>Enter BYOH</Text>
             <Ionicons name="arrow-forward" size={18} color={colors.white} />
           </LinearGradient>
         </Pressable>
 
-        <View style={styles.featureList}>
+        <View style={[styles.featureList, isWide && styles.featureRow]}>
           {features.map((f) => (
-            <View key={f.title} style={styles.feature}>
+            <View key={f.title} style={[styles.feature, isWide && styles.featureWide]}>
               <View style={styles.featureIcon}>
                 <Ionicons name={f.icon} size={18} color={colors.primary} />
               </View>
@@ -88,6 +106,7 @@ const styles = StyleSheet.create({
   },
   ctaText: { color: colors.white, fontWeight: '700', fontSize: 16 },
   featureList: { marginTop: spacing.xl, gap: 12 },
+  featureRow: { flexDirection: 'row', flexWrap: 'wrap' },
   feature: {
     flexDirection: 'row',
     gap: 12,
@@ -98,6 +117,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     alignItems: 'center',
   },
+  featureWide: { flexBasis: '30%', flexGrow: 1 },
   featureIcon: {
     width: 40,
     height: 40,

@@ -1,61 +1,47 @@
-# BYOH Mobile (Expo)
+# BYOH Universal Client
 
-Native iOS & Android app for **BYOH — Build Your Own Home**, matching the web product in `/frontend`.
+**One Expo codebase → iOS, Android, and web.**
 
-## Product
+This is the primary BYOH product UI (Build Your Own Home). It mirrors the platform architecture from the original Next.js app and talks to the same FastAPI `/backend`.
 
-Construction planning platform (not rentals):
-- **Wenestu** AI companion (roadmap, forgetting checklist, estimates…)
-- Projects with INR budgets & construction journey
-- Verified vendor discovery & booking
-- Categories across Indian home construction
-
-## Stack
-
-- Expo SDK **54** + React Native + TypeScript (matches App Store Expo Go)
-- Expo Router
-- Design tokens mirrored from `frontend/app/globals.css` (indigo/violet, dark-first)
-
-> **Why SDK 54?** App Store Expo Go often lags the latest SDK. SDK 57 projects show “Project is incompatible — update the app” even when Expo Go is up to date.
-## Run
+## Platforms
 
 ```bash
 cd mobile
 npm install
-npm run ios      # or android / web
-npm run typecheck
+
+npm run web       # desktop / browser (primary on Windows)
+npm run android   # Android emulator or device
+npx expo start --tunnel   # Expo Go on iPhone (SDK 54)
 ```
 
-### Windows + iPhone (Expo Go)
+## Architecture
 
-Tunnel needs `@expo/ngrok` (already in `devDependencies`). Do **not** rely on a global install:
-
-```powershell
-cd mobile
-npm install
-npx expo start --tunnel
+```
+mobile/          ← THIS APP (universal UI)
+backend/         ← FastAPI (shared)
+frontend/        ← Legacy Next.js dashboard (being superseded)
 ```
 
-Then scan the QR in Expo Go. If tunnel still fails, use the same Wi‑Fi and:
+| Concern | Implementation |
+|---------|----------------|
+| Navigation | Expo Router (file routes) |
+| Theme | Indigo/violet dark tokens (`src/theme.ts`) matching web `globals.css` |
+| API | `src/api.ts` + `src/services.ts` → `EXPO_PUBLIC_API_URL` |
+| Offline | Screens fall back to demo data if backend is down |
+| Auth (dev) | `dev-token` (same bypass as web) |
 
-```powershell
-npx expo start --lan
+## Env
+
+```bash
+# optional — defaults to local FastAPI
+EXPO_PUBLIC_API_URL=http://localhost:8000/api/v1
 ```
-
-Allow Node.js through Windows Firewall when prompted.
-Set `EXPO_PUBLIC_API_URL` to your FastAPI base (default web uses `http://localhost:8000/api/v1`) when wiring live APIs.
 
 ## Screens
 
-| Screen | Route |
-|--------|-------|
-| Landing | `/` |
-| Home hub | `/(tabs)/home` |
-| Wenestu companion | `/(tabs)/companion` |
-| Projects | `/(tabs)/projects` |
-| Vendors | `/(tabs)/vendors` |
-| Profile | `/(tabs)/profile` |
-| Project detail / wizard | `/projects/[id]`, `/projects/new` |
-| What Am I Forgetting? | `/companion/forgetting` |
-| Categories | `/categories` |
-| Vendor profile | `/vendors/[id]` |
+Landing · Home hub · Wenestu companion · Projects (+ wizard) · Vendors · Profile · Categories · Dream Gallery · What Am I Forgetting?
+
+## Stack
+
+Expo **SDK 54** (App Store Expo Go compatible) · React Native · TypeScript · Expo Router
