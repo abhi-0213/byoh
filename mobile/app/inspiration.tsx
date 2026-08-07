@@ -1,18 +1,18 @@
 import { Atmosphere } from '@/components/Atmosphere';
+import { PageHeader } from '@/components/PageHeader';
+import { Screen } from '@/components/Screen';
+import { useIsDesktop } from '@/layout';
 import { INSPIRATION } from '@/mock-data';
 import { companionService } from '@/services';
 import { colors, radii, spacing } from '@/theme';
 import { useRemoteData } from '@/useRemoteData';
-import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 type Design = { id: string; title: string; room: string; image: string };
 
 export default function InspirationScreen() {
-  const insets = useSafeAreaInsets();
+  const desktop = useIsDesktop();
   const { data: designs, loading, fromApi } = useRemoteData<Design[]>(
     async () => {
       const res = await companionService.dreamGallery();
@@ -33,45 +33,33 @@ export default function InspirationScreen() {
 
   return (
     <Atmosphere>
-      <ScrollView
-        contentContainerStyle={{
-          paddingTop: insets.top + 8,
-          paddingBottom: insets.bottom + 40,
-          paddingHorizontal: spacing.lg,
-        }}
-      >
-        <Pressable style={styles.back} onPress={() => router.back()}>
-          <Ionicons name="chevron-back" size={20} color={colors.foreground} />
-          <Text style={styles.backText}>Home</Text>
-        </Pressable>
-        <Text style={styles.title}>Dream Gallery</Text>
+      <Screen withSidebar={false}>
+        <PageHeader title="Dream Gallery" backLabel="Home" />
         <Text style={styles.sub}>
           Inspiration by room & style · {fromApi ? 'Live API' : 'Demo data'}
         </Text>
         {loading ? (
           <ActivityIndicator color={colors.primary} />
         ) : (
-          <View style={styles.grid}>
+          <View style={[styles.grid, desktop && styles.gridDesktop]}>
             {designs.map((d) => (
-              <View key={d.id} style={styles.card}>
-                <Image source={{ uri: d.image }} style={styles.image} contentFit="cover" />
+              <View key={d.id} style={[styles.card, desktop && styles.cardDesktop]}>
+                <Image source={{ uri: d.image }} style={[styles.image, desktop && styles.imageDesktop]} contentFit="cover" />
                 <Text style={styles.cardTitle}>{d.title}</Text>
                 <Text style={styles.cardRoom}>{d.room}</Text>
               </View>
             ))}
           </View>
         )}
-      </ScrollView>
+      </Screen>
     </Atmosphere>
   );
 }
 
 const styles = StyleSheet.create({
-  back: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: spacing.md },
-  backText: { color: colors.muted, fontWeight: '600' },
-  title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
-  sub: { color: colors.muted, marginTop: 6, marginBottom: spacing.lg },
+  sub: { color: colors.muted, marginBottom: spacing.lg },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+  gridDesktop: { gap: 20 },
   card: {
     width: '47%',
     flexGrow: 1,
@@ -81,7 +69,9 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },
+  cardDesktop: { width: '23%', minWidth: 200, flexGrow: 0 },
   image: { width: '100%', height: 140 },
+  imageDesktop: { height: 180 },
   cardTitle: {
     color: colors.foreground,
     fontWeight: '700',

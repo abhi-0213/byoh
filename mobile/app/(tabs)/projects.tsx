@@ -1,6 +1,8 @@
 import { Atmosphere } from '@/components/Atmosphere';
 import { ProjectCard } from '@/components/ProjectCard';
+import { Screen } from '@/components/Screen';
 import { useAuth } from '@/auth';
+import { useIsDesktop } from '@/layout';
 import { MOCK_PROJECTS } from '@/mock-data';
 import { projectService } from '@/services';
 import { colors, radii, spacing } from '@/theme';
@@ -8,11 +10,10 @@ import type { Project } from '@/types';
 import { useRemoteData } from '@/useRemoteData';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function ProjectsScreen() {
-  const insets = useSafeAreaInsets();
+  const desktop = useIsDesktop();
   const { token } = useAuth();
   const { data: projects, loading, fromApi, error } = useRemoteData<Project[]>(
     async () => {
@@ -35,13 +36,7 @@ export default function ProjectsScreen() {
 
   return (
     <Atmosphere>
-      <ScrollView
-        contentContainerStyle={{
-          paddingTop: insets.top + 16,
-          paddingBottom: insets.bottom + 110,
-          paddingHorizontal: spacing.lg,
-        }}
-      >
+      <Screen>
         <View style={styles.header}>
           <View>
             <Text style={styles.title}>Projects</Text>
@@ -57,12 +52,12 @@ export default function ProjectsScreen() {
 
         {error && !fromApi ? <Text style={styles.banner}>{error}</Text> : null}
 
-        <View style={styles.metrics}>
-          <View style={styles.metric}>
+        <View style={[styles.metrics, desktop && styles.metricsDesktop]}>
+          <View style={[styles.metric, desktop && styles.metricDesktop]}>
             <Text style={styles.metricLabel}>Portfolio budget</Text>
             <Text style={styles.metricValue}>₹{(totalBudget / 100000).toFixed(1)}L</Text>
           </View>
-          <View style={styles.metric}>
+          <View style={[styles.metric, desktop && styles.metricDesktop]}>
             <Text style={styles.metricLabel}>Avg progress</Text>
             <Text style={styles.metricValue}>{avg}%</Text>
           </View>
@@ -71,9 +66,15 @@ export default function ProjectsScreen() {
         {loading ? (
           <ActivityIndicator color={colors.primary} style={{ marginTop: 24 }} />
         ) : (
-          projects.map((p) => <ProjectCard key={p.id} project={p} />)
+          <View style={desktop ? styles.listDesktop : undefined}>
+            {projects.map((p) => (
+              <View key={p.id} style={desktop ? styles.cardDesktop : undefined}>
+                <ProjectCard project={p} />
+              </View>
+            ))}
+          </View>
         )}
-      </ScrollView>
+      </Screen>
     </Atmosphere>
   );
 }
@@ -106,6 +107,7 @@ const styles = StyleSheet.create({
   },
   newText: { color: colors.white, fontWeight: '700' },
   metrics: { flexDirection: 'row', gap: 10, marginBottom: spacing.lg },
+  metricsDesktop: { maxWidth: 640 },
   metric: {
     flex: 1,
     backgroundColor: colors.cardSolid,
@@ -114,6 +116,9 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.md,
   },
+  metricDesktop: { minWidth: 200, flexGrow: 0 },
   metricLabel: { color: colors.muted, fontSize: 12 },
   metricValue: { color: colors.foreground, fontSize: 22, fontWeight: '800', marginTop: 4 },
+  listDesktop: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  cardDesktop: { width: '48%', minWidth: 320, flexGrow: 1, maxWidth: 520 },
 });

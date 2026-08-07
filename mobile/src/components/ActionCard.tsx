@@ -10,13 +10,26 @@ type Props = {
   description: string;
   icon: keyof typeof Ionicons.glyphMap;
   colors: [string, string];
+  wide?: boolean;
 };
 
-export function ActionCard({ href, title, description, icon, colors: gradient }: Props) {
+export function ActionCard({
+  href,
+  title,
+  description,
+  icon,
+  colors: gradient,
+  wide = false,
+}: Props) {
   return (
     <Link href={href as any} asChild>
-      <Pressable style={styles.wrap}>
-        <LinearGradient colors={gradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.card}>
+      <Pressable style={StyleSheet.flatten([styles.wrap, wide ? styles.wrapWide : null])}>
+        <LinearGradient
+          colors={gradient}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={StyleSheet.flatten([styles.card, wide ? styles.cardWide : null])}
+        >
           <View style={styles.iconWrap}>
             <Ionicons name={icon} size={20} color={colors.white} />
           </View>
@@ -34,11 +47,20 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     minWidth: 150,
   },
+  wrapWide: {
+    flexBasis: '30%',
+    minWidth: 220,
+    maxWidth: 360,
+  },
   card: {
     borderRadius: radii.lg,
     padding: spacing.md,
     minHeight: 148,
     gap: 8,
+  },
+  cardWide: {
+    minHeight: 168,
+    padding: spacing.lg,
   },
   iconWrap: {
     width: 36,

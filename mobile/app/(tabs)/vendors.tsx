@@ -1,16 +1,17 @@
 import { Atmosphere } from '@/components/Atmosphere';
+import { Screen } from '@/components/Screen';
 import { VendorCard } from '@/components/VendorCard';
+import { useIsDesktop } from '@/layout';
 import { mapVendor } from '@/mappers';
 import { MOCK_VENDORS } from '@/mock-data';
 import { vendorService } from '@/services';
 import { colors, spacing } from '@/theme';
 import type { Vendor } from '@/types';
 import { useRemoteData } from '@/useRemoteData';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 export default function VendorsScreen() {
-  const insets = useSafeAreaInsets();
+  const desktop = useIsDesktop();
   const { data: vendors, loading, fromApi, error } = useRemoteData<Vendor[]>(
     async () => {
       const res = await vendorService.list();
@@ -21,13 +22,7 @@ export default function VendorsScreen() {
 
   return (
     <Atmosphere>
-      <ScrollView
-        contentContainerStyle={{
-          paddingTop: insets.top + 16,
-          paddingBottom: insets.bottom + 110,
-          paddingHorizontal: spacing.lg,
-        }}
-      >
+      <Screen>
         <Text style={styles.title}>Nearby Vendors</Text>
         <Text style={styles.sub}>
           Verified professionals · {fromApi ? 'Live API' : 'Demo data'}
@@ -43,9 +38,15 @@ export default function VendorsScreen() {
         {loading ? (
           <ActivityIndicator color={colors.primary} />
         ) : (
-          vendors.map((v) => <VendorCard key={v.id} vendor={v} />)
+          <View style={desktop ? styles.listDesktop : undefined}>
+            {vendors.map((v) => (
+              <View key={v.id} style={desktop ? styles.cardDesktop : undefined}>
+                <VendorCard vendor={v} />
+              </View>
+            ))}
+          </View>
         )}
-      </ScrollView>
+      </Screen>
     </Atmosphere>
   );
 }
@@ -53,11 +54,7 @@ export default function VendorsScreen() {
 const styles = StyleSheet.create({
   title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
   sub: { color: colors.muted, fontSize: 14, marginTop: 6, marginBottom: spacing.md },
-  banner: {
-    color: colors.warning,
-    marginBottom: spacing.md,
-    fontSize: 12,
-  },
+  banner: { color: colors.warning, marginBottom: spacing.md, fontSize: 12 },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: spacing.lg },
   chip: {
     paddingHorizontal: 14,
@@ -70,4 +67,6 @@ const styles = StyleSheet.create({
   chipActive: { backgroundColor: colors.primaryStrong, borderColor: colors.primaryStrong },
   chipText: { color: colors.muted, fontSize: 13, fontWeight: '600' },
   chipTextActive: { color: colors.white },
+  listDesktop: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+  cardDesktop: { width: '48%', minWidth: 320, flexGrow: 1, maxWidth: 520 },
 });

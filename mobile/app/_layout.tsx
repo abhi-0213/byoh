@@ -2,7 +2,6 @@ import { AuthProvider } from '@/auth';
 import { colors } from '@/theme';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { Platform } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
@@ -14,13 +13,7 @@ export default function RootLayout() {
         <Stack
           screenOptions={{
             headerShown: false,
-            contentStyle: {
-              backgroundColor: colors.background,
-              // Wider content feels native on desktop web
-              ...(Platform.OS === 'web'
-                ? { maxWidth: 1100, width: '100%', alignSelf: 'center' as const }
-                : null),
-            },
+            contentStyle: { backgroundColor: colors.background, flex: 1 },
             animation: 'fade',
           }}
         >

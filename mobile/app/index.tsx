@@ -1,11 +1,12 @@
 import { Atmosphere } from '@/components/Atmosphere';
 import { BrandMark } from '@/components/BrandMark';
 import { useAuth } from '@/auth';
+import { useIsDesktop } from '@/layout';
 import { colors, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const features = [
@@ -17,8 +18,7 @@ const features = [
 export default function LandingScreen() {
   const insets = useSafeAreaInsets();
   const { enterApp } = useAuth();
-  const { width } = useWindowDimensions();
-  const isWide = Platform.OS === 'web' && width >= 900;
+  const desktop = useIsDesktop();
 
   const enter = () => {
     enterApp();
@@ -29,33 +29,38 @@ export default function LandingScreen() {
     <Atmosphere>
       <ScrollView
         contentContainerStyle={{
-          paddingTop: insets.top + 20,
+          paddingTop: desktop ? 64 : insets.top + 20,
           paddingBottom: insets.bottom + 40,
-          paddingHorizontal: spacing.lg,
-          maxWidth: isWide ? 960 : undefined,
+          paddingHorizontal: desktop ? 64 : spacing.lg,
+          maxWidth: desktop ? 1100 : undefined,
           width: '100%',
           alignSelf: 'center',
         }}
       >
         <BrandMark size="lg" />
-        <Text style={styles.kicker}>One codebase · iOS · Android · Web</Text>
-        <Text style={styles.hero}>
-          Build your own home with AI that prevents costly mistakes.
-        </Text>
-        <Text style={styles.sub}>
-          BYOH is a construction planning platform — Wenestu advises, verified vendors execute. Same product on phone and desktop.
-        </Text>
+        <View style={desktop ? styles.desktopHero : undefined}>
+          <View style={desktop ? styles.desktopCopy : undefined}>
+            <Text style={styles.kicker}>One codebase · iOS · Android · Web</Text>
+            <Text style={[styles.hero, desktop && styles.heroDesktop]}>
+              Build your own home with AI that prevents costly mistakes.
+            </Text>
+            <Text style={styles.sub}>
+              BYOH is a construction planning platform — Wenestu advises, verified vendors execute.
+              Desktop dashboard and mobile app from the same Expo client.
+            </Text>
 
-        <Pressable onPress={enter} style={[styles.ctaWrap, isWide && { maxWidth: 320 }]}>
-          <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.cta}>
-            <Text style={styles.ctaText}>Enter BYOH</Text>
-            <Ionicons name="arrow-forward" size={18} color={colors.white} />
-          </LinearGradient>
-        </Pressable>
+            <Pressable onPress={enter} style={[styles.ctaWrap, desktop && { maxWidth: 280 }]}>
+              <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.cta}>
+                <Text style={styles.ctaText}>Enter BYOH</Text>
+                <Ionicons name="arrow-forward" size={18} color={colors.white} />
+              </LinearGradient>
+            </Pressable>
+          </View>
+        </View>
 
-        <View style={[styles.featureList, isWide && styles.featureRow]}>
+        <View style={[styles.featureList, desktop && styles.featureRow]}>
           {features.map((f) => (
-            <View key={f.title} style={[styles.feature, isWide && styles.featureWide]}>
+            <View key={f.title} style={[styles.feature, desktop && styles.featureWide]}>
               <View style={styles.featureIcon}>
                 <Ionicons name={f.icon} size={18} color={colors.primary} />
               </View>
@@ -72,6 +77,8 @@ export default function LandingScreen() {
 }
 
 const styles = StyleSheet.create({
+  desktopHero: { marginTop: spacing.xl },
+  desktopCopy: { maxWidth: 640 },
   kicker: {
     marginTop: spacing.xl,
     color: colors.primary,
@@ -88,11 +95,13 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     letterSpacing: -0.6,
   },
+  heroDesktop: { fontSize: 48, lineHeight: 54 },
   sub: {
     marginTop: spacing.md,
     color: colors.muted,
     fontSize: 16,
     lineHeight: 24,
+    maxWidth: 560,
   },
   ctaWrap: { marginTop: spacing.xl },
   cta: {
@@ -117,7 +126,7 @@ const styles = StyleSheet.create({
     padding: spacing.md,
     alignItems: 'center',
   },
-  featureWide: { flexBasis: '30%', flexGrow: 1 },
+  featureWide: { flexBasis: '30%', flexGrow: 1, minWidth: 240 },
   featureIcon: {
     width: 40,
     height: 40,

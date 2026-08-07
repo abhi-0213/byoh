@@ -1,9 +1,10 @@
 import { Atmosphere } from '@/components/Atmosphere';
 import { BrandMark } from '@/components/BrandMark';
+import { Screen } from '@/components/Screen';
+import { useIsDesktop } from '@/layout';
 import { colors, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { StyleSheet, Text, View } from 'react-native';
 
 const rows = [
   { icon: 'person-outline' as const, label: 'Account', hint: 'Name, phone, city' },
@@ -13,23 +14,27 @@ const rows = [
 ];
 
 export default function ProfileScreen() {
-  const insets = useSafeAreaInsets();
+  const desktop = useIsDesktop();
 
   return (
     <Atmosphere>
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + 16, paddingBottom: insets.bottom + 110, paddingHorizontal: spacing.lg }}>
-        <BrandMark size="sm" />
-        <View style={styles.hero}>
-          <View style={styles.avatar}><Text style={styles.avatarText}>A</Text></View>
+      <Screen>
+        {!desktop ? <BrandMark size="sm" /> : null}
+        <View style={[styles.hero, desktop && styles.heroDesktop]}>
+          <View style={styles.avatar}>
+            <Text style={styles.avatarText}>A</Text>
+          </View>
           <View>
             <Text style={styles.name}>Abhishek</Text>
             <Text style={styles.role}>Homeowner · Bangalore</Text>
           </View>
         </View>
-        <View style={styles.list}>
+        <View style={[styles.list, desktop && styles.listDesktop]}>
           {rows.map((row) => (
             <View key={row.label} style={styles.row}>
-              <View style={styles.icon}><Ionicons name={row.icon} size={18} color={colors.primary} /></View>
+              <View style={styles.icon}>
+                <Ionicons name={row.icon} size={18} color={colors.primary} />
+              </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.label}>{row.label}</Text>
                 <Text style={styles.hint}>{row.hint}</Text>
@@ -38,7 +43,7 @@ export default function ProfileScreen() {
             </View>
           ))}
         </View>
-      </ScrollView>
+      </Screen>
     </Atmosphere>
   );
 }
@@ -56,6 +61,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     padding: spacing.lg,
   },
+  heroDesktop: { maxWidth: 560, marginTop: 0 },
   avatar: {
     width: 56,
     height: 56,
@@ -74,6 +80,7 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     overflow: 'hidden',
   },
+  listDesktop: { maxWidth: 560 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
