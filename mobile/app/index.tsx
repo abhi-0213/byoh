@@ -4,7 +4,7 @@ import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { Link, router } from 'expo-router';
 import {
   Platform,
   Pressable,
@@ -141,23 +141,21 @@ export default function LandingScreen() {
             </FadeUp>
             <FadeUp delay={380}>
               <View style={[styles.ctaRow, desktop && styles.ctaRowDesktop]}>
-                <Pressable
-                  onPress={() => router.push(signedIn ? '/projects/new' : '/sign-up')}
-                  style={styles.ctaPrimaryWrap}
-                >
-                  <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
-                    <Text style={styles.ctaPrimaryText}>Start Your Project</Text>
-                    <Ionicons name="arrow-forward" size={16} color="#fff" />
-                  </LinearGradient>
-                </Pressable>
-                <Pressable
-                  onPress={() => router.push(signedIn ? '/categories' : '/sign-in')}
-                  style={styles.ctaSecondary}
-                >
-                  <Text style={styles.ctaSecondaryText}>
-                    {signedIn ? 'Explore Categories' : 'Sign In'}
-                  </Text>
-                </Pressable>
+                <Link href={signedIn ? '/projects/new' : '/sign-up'} asChild>
+                  <Pressable style={styles.ctaPrimaryWrap}>
+                    <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
+                      <Text style={styles.ctaPrimaryText}>Start Your Project</Text>
+                      <Ionicons name="arrow-forward" size={16} color="#fff" />
+                    </LinearGradient>
+                  </Pressable>
+                </Link>
+                <Link href={signedIn ? '/categories' : '/sign-in'} asChild>
+                  <Pressable style={styles.ctaSecondary}>
+                    <Text style={styles.ctaSecondaryText}>
+                      {signedIn ? 'Explore Categories' : 'Sign In'}
+                    </Text>
+                  </Pressable>
+                </Link>
               </View>
             </FadeUp>
           </View>
@@ -320,14 +318,18 @@ function LandingNav({
             </Pressable>
           ) : (
             <>
-              <Pressable onPress={() => router.push('/sign-in')} style={styles.navTextBtn}>
-                <Text style={styles.navTextBtnLabel}>Sign In</Text>
-              </Pressable>
-              <Pressable onPress={() => router.push('/sign-up')}>
-                <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navCta}>
-                  <Text style={styles.navCtaText}>Get Started</Text>
-                </LinearGradient>
-              </Pressable>
+              <Link href="/sign-in" asChild>
+                <Pressable style={styles.navTextBtn}>
+                  <Text style={styles.navTextBtnLabel}>Sign In</Text>
+                </Pressable>
+              </Link>
+              <Link href="/sign-up" asChild>
+                <Pressable>
+                  <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navCta}>
+                    <Text style={styles.navCtaText}>Get Started</Text>
+                  </LinearGradient>
+                </Pressable>
+              </Link>
             </>
           )}
         </View>
