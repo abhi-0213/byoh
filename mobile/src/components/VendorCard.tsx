@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.mutedBg,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: radii.pill,
+    borderRadius: radii.sm,
   },
   chipText: { color: colors.muted, fontSize: 11 },
 });

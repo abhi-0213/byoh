@@ -3,7 +3,7 @@ import { Screen } from '@/components/Screen';
 import { useIsDesktop } from '@/layout';
 import { INSPIRATION } from '@/mock-data';
 import { companionService } from '@/services';
-import { colors, radii, spacing } from '@/theme';
+import { colors, fonts, radii, spacing } from '@/theme';
 import { useRemoteData } from '@/useRemoteData';
 import { Image } from 'expo-image';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -60,8 +60,8 @@ export default function InspirationTab() {
 }
 
 const styles = StyleSheet.create({
-  title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
-  sub: { color: colors.muted, marginTop: 6, marginBottom: spacing.lg },
+  title: { color: colors.foreground, fontSize: 30, fontFamily: fonts.sansExtra, letterSpacing: -0.5 },
+  sub: { color: colors.muted, marginTop: 6, marginBottom: spacing.lg, fontFamily: fonts.sans },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   gridDesktop: { gap: 20 },
   card: {

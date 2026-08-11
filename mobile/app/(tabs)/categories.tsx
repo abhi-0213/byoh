@@ -3,7 +3,7 @@ import { Screen } from '@/components/Screen';
 import { useIsDesktop } from '@/layout';
 import { MOCK_CATEGORIES } from '@/mock-data';
 import { categoryService } from '@/services';
-import { colors, formatINR, radii, spacing } from '@/theme';
+import { colors, fonts, formatINR, radii, spacing } from '@/theme';
 import type { Category } from '@/types';
 import { useRemoteData } from '@/useRemoteData';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -53,8 +53,8 @@ export default function CategoriesTab() {
 }
 
 const styles = StyleSheet.create({
-  title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
-  sub: { color: colors.muted, marginTop: 6, marginBottom: spacing.lg },
+  title: { color: colors.foreground, fontSize: 30, fontFamily: fonts.sansExtra, letterSpacing: -0.5 },
+  sub: { color: colors.muted, marginTop: 6, marginBottom: spacing.lg, fontFamily: fonts.sans },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
   card: {
     backgroundColor: colors.cardSolid,
@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   cardDesktop: { width: '23%', minWidth: 200, marginBottom: 0 },
-  name: { color: colors.foreground, fontWeight: '700', fontSize: 16 },
-  desc: { color: colors.muted, fontSize: 13 },
-  cost: { color: colors.primary, fontWeight: '600', fontSize: 13, marginTop: 4 },
+  name: { color: colors.foreground, fontFamily: fonts.sansBold, fontSize: 16 },
+  desc: { color: colors.muted, fontSize: 13, fontFamily: fonts.sans },
+  cost: { color: colors.primary, fontFamily: fonts.sansSemi, fontSize: 13, marginTop: 4 },
 });

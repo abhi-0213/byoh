@@ -1,4 +1,4 @@
-import { colors, radii, spacing } from '@/theme';
+import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
@@ -9,33 +9,48 @@ type Props = {
   title: string;
   description: string;
   icon: keyof typeof Ionicons.glyphMap;
-  colors: [string, string];
+  /** Soft accent blob color — matches web ActionCard, not a full fill */
+  accent?: string;
   wide?: boolean;
 };
 
+/**
+ * Quiet solid cards like frontend ActionCard — icon chip + title + description.
+ * Avoids loud full-bleed gradient tiles.
+ */
 export function ActionCard({
   href,
   title,
   description,
   icon,
-  colors: gradient,
+  accent = '#6366f1',
   wide = false,
 }: Props) {
   return (
     <Link href={href as any} asChild>
-      <Pressable style={StyleSheet.flatten([styles.wrap, wide ? styles.wrapWide : null])}>
-        <LinearGradient
-          colors={gradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={StyleSheet.flatten([styles.card, wide ? styles.cardWide : null])}
-        >
-          <View style={styles.iconWrap}>
-            <Ionicons name={icon} size={20} color={colors.white} />
+      <Pressable
+        style={({ pressed }) => [
+          styles.wrap,
+          wide ? styles.wrapWide : null,
+          pressed ? styles.pressed : null,
+        ]}
+      >
+        <View style={[styles.card, wide ? styles.cardWide : null]}>
+          <LinearGradient
+            colors={[accent, 'transparent']}
+            style={styles.blob}
+            start={{ x: 1, y: 0 }}
+            end={{ x: 0.2, y: 1 }}
+          />
+          <View style={styles.top}>
+            <View style={styles.iconWrap}>
+              <Ionicons name={icon} size={18} color={colors.primary} />
+            </View>
+            <Ionicons name="arrow-forward" size={16} color={colors.muted} />
           </View>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.desc}>{description}</Text>
-        </LinearGradient>
+        </View>
       </Pressable>
     </Link>
   );
@@ -52,33 +67,54 @@ const styles = StyleSheet.create({
     minWidth: 220,
     maxWidth: 360,
   },
+  pressed: { opacity: 0.88, transform: [{ scale: 0.985 }] },
   card: {
     borderRadius: radii.lg,
     padding: spacing.md,
     minHeight: 148,
+    backgroundColor: colors.cardSolid,
+    borderWidth: 1,
+    borderColor: colors.border,
+    overflow: 'hidden',
     gap: 8,
   },
   cardWide: {
     minHeight: 168,
     padding: spacing.lg,
   },
-  iconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    alignItems: 'center',
-    justifyContent: 'center',
+  blob: {
+    position: 'absolute',
+    right: -40,
+    top: -40,
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    opacity: 0.22,
+  },
+  top: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
     marginBottom: 4,
   },
+  iconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: colors.primaryMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   title: {
-    color: colors.white,
+    color: colors.foreground,
+    fontFamily: fonts.sansBold,
     fontSize: 16,
-    fontWeight: '700',
+    letterSpacing: -0.2,
   },
   desc: {
-    color: 'rgba(255,255,255,0.82)',
-    fontSize: 12,
-    lineHeight: 17,
+    color: colors.muted,
+    fontFamily: fonts.sans,
+    fontSize: 13,
+    lineHeight: 18,
   },
 });

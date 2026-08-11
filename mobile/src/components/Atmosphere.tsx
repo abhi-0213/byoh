@@ -2,17 +2,16 @@ import { colors } from '@/theme';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
+/** Quiet atmospheric field — light indigo wash, not neon glow */
 export function Atmosphere({ children, style }: { children: React.ReactNode; style?: ViewStyle }) {
   return (
     <View style={[styles.root, style]}>
       <LinearGradient
-        colors={['rgba(99,102,241,0.18)', 'transparent']}
-        style={styles.glowTop}
+        colors={['rgba(99,102,241,0.12)', 'transparent']}
+        locations={[0, 1]}
+        style={styles.wash}
       />
-      <LinearGradient
-        colors={['transparent', 'rgba(139,92,246,0.10)']}
-        style={styles.glowSide}
-      />
+      <View style={styles.grain} />
       {children}
     </View>
   );
@@ -23,20 +22,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.background,
   },
-  glowTop: {
+  wash: {
     position: 'absolute',
-    top: -40,
-    left: 40,
-    right: 40,
-    height: 220,
-    borderRadius: 999,
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 320,
   },
-  glowSide: {
-    position: 'absolute',
-    top: 120,
-    right: -60,
-    width: 200,
-    height: 280,
-    borderRadius: 999,
+  grain: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'transparent',
+    opacity: 0.4,
+    // subtle vertical vignette via layered feel on web
   },
 });

@@ -1,6 +1,8 @@
 import { useAuth } from '@/auth';
-import { colors, radii, spacing } from '@/theme';
+import { FadeUp, RevealMedia } from '@/motion';
+import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import {
@@ -14,42 +16,37 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+const HERO = require('../assets/brand/hero-villa.png');
+const CRAFT = require('../assets/brand/interior-craft.png');
+
 const features = [
   {
     icon: 'sparkles' as const,
     title: 'AI Home Advisor',
-    description:
-      'Get intelligent cost estimates, design recommendations, and construction guidance powered by AI.',
+    description: 'Cost estimates, design guidance, and construction decisions — powered by Wenestu.',
   },
   {
     icon: 'people' as const,
     title: 'Verified Professionals',
-    description:
-      'Connect with background-verified vendors across 19+ home construction categories.',
+    description: 'Background-checked vendors across 19+ home construction categories.',
   },
   {
     icon: 'calculator' as const,
     title: 'Smart Budget Planning',
-    description:
-      'Track your budget, progress, and upcoming tasks across every stage of construction.',
+    description: 'Track spend, progress, and upcoming tasks across every stage of the build.',
   },
   {
     icon: 'shield-checkmark' as const,
     title: 'Trusted Marketplace',
-    description: 'Book vendors with confidence — reviews, ratings, and transparent pricing.',
-  },
-  {
-    icon: 'color-palette' as const,
-    title: 'Design Visualization',
-    description: 'Visualize your dream home with AI-powered image generation (coming soon).',
+    description: 'Book with confidence — reviews, ratings, and transparent pricing.',
   },
 ];
 
 const steps = [
-  { step: '01', title: 'Create Your Project', description: 'Enter plot details, budget, and construction stage.' },
-  { step: '02', title: 'Get AI Recommendations', description: 'Receive cost estimates and category-wise planning.' },
-  { step: '03', title: 'Book Verified Vendors', description: 'Browse professionals and send booking requests.' },
-  { step: '04', title: 'Track Progress', description: 'Monitor construction milestones and manage bookings.' },
+  { step: '01', title: 'Create Your Project', description: 'Plot details, budget, and construction stage.' },
+  { step: '02', title: 'Get AI Recommendations', description: 'Category-wise estimates and planning.' },
+  { step: '03', title: 'Book Verified Vendors', description: 'Browse professionals and send requests.' },
+  { step: '04', title: 'Track Progress', description: 'Milestones, bookings, and reminders.' },
 ];
 
 const categories = [
@@ -69,140 +66,216 @@ const testimonials = [
   {
     name: 'Priya Sharma',
     city: 'Mumbai',
-    text: 'BYOH helped me plan my 3BHK renovation within budget. The AI estimates were surprisingly accurate!',
+    text: 'BYOH helped me plan my 3BHK renovation within budget. The AI estimates were surprisingly accurate.',
   },
   {
     name: 'Rahul Mehta',
     city: 'Bangalore',
-    text: 'Found excellent vendors for electrical and plumbing work. The booking process was seamless.',
+    text: 'Found excellent vendors for electrical and plumbing. The booking process was seamless.',
   },
   {
     name: 'Anita Desai',
     city: 'Pune',
-    text: 'Finally a platform that understands home construction in India. Not just another marketplace.',
+    text: 'Finally a platform that understands home construction in India — not just another marketplace.',
   },
 ];
 
 export default function LandingScreen() {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
   const desktop = Platform.OS === 'web' && width >= 900;
   const { isGuest, enterApp } = useAuth();
   const signedIn = !isGuest;
+  const heroH = Math.min(Math.max(height * 0.92, 560), desktop ? 820 : 720);
 
   return (
     <View style={styles.root}>
       <LandingNav
         signedIn={signedIn}
         desktop={desktop}
+        topInset={insets.top}
         onDashboard={() => {
           enterApp();
           router.replace('/home');
         }}
       />
+
       <ScrollView
-        contentContainerStyle={{
-          paddingBottom: insets.bottom + 40,
-          paddingTop: 72,
-        }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 48 }}
+        showsVerticalScrollIndicator={false}
       >
-        {/* Hero — matches byoh-web */}
-        <View style={[styles.hero, desktop && styles.heroDesktop]}>
-          <View style={styles.badge}>
-            <Ionicons name="sparkles" size={14} color="#c4b5fd" />
-            <Text style={styles.badgeText}>AI-Powered Home Construction Platform</Text>
+        {/* Full-bleed hero — brand, headline, line, CTAs, dominant image */}
+        <View style={[styles.hero, { height: heroH }]}>
+          <RevealMedia style={StyleSheet.absoluteFill}>
+            <Image source={HERO} style={StyleSheet.absoluteFill} contentFit="cover" transition={400} />
+          </RevealMedia>
+          <LinearGradient
+            colors={['rgba(5,5,6,0.55)', 'rgba(5,5,6,0.35)', 'rgba(9,9,11,0.92)', '#09090b']}
+            locations={[0, 0.35, 0.78, 1]}
+            style={StyleSheet.absoluteFill}
+          />
+
+          <View
+            style={[
+              styles.heroInner,
+              {
+                paddingTop: insets.top + 88,
+                paddingBottom: 48,
+                maxWidth: desktop ? 720 : undefined,
+              },
+            ]}
+          >
+            <FadeUp delay={80}>
+              <Text style={[styles.brandHero, desktop && styles.brandHeroLg]}>BYOH</Text>
+            </FadeUp>
+            <FadeUp delay={180}>
+              <Text style={[styles.headline, desktop && styles.headlineLg]}>
+                Build your{'\n'}
+                <Text style={styles.headlineAccent}>dream home</Text>
+              </Text>
+            </FadeUp>
+            <FadeUp delay={280}>
+              <Text style={[styles.lead, desktop && styles.leadLg]}>
+                Design, estimate, and complete your home with AI guidance and verified professionals.
+              </Text>
+            </FadeUp>
+            <FadeUp delay={380}>
+              <View style={[styles.ctaRow, desktop && styles.ctaRowDesktop]}>
+                <Pressable
+                  onPress={() => router.push(signedIn ? '/projects/new' : '/sign-up')}
+                  style={styles.ctaPrimaryWrap}
+                >
+                  <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
+                    <Text style={styles.ctaPrimaryText}>Start Your Project</Text>
+                    <Ionicons name="arrow-forward" size={16} color="#fff" />
+                  </LinearGradient>
+                </Pressable>
+                <Pressable
+                  onPress={() => router.push(signedIn ? '/categories' : '/sign-in')}
+                  style={styles.ctaSecondary}
+                >
+                  <Text style={styles.ctaSecondaryText}>
+                    {signedIn ? 'Explore Categories' : 'Sign In'}
+                  </Text>
+                </Pressable>
+              </View>
+            </FadeUp>
           </View>
-          <Text style={[styles.h1, desktop && styles.h1Desktop]}>
-            Build Your <Text style={styles.h1Grad}>Dream Home</Text>
-          </Text>
-          <Text style={styles.lead}>
-            Design, estimate, plan and complete your home with AI guidance and verified professionals.
-            Not a contractor marketplace — your personal construction advisor.
-          </Text>
-          <View style={[styles.ctaRow, desktop && styles.ctaRowDesktop]}>
+        </View>
+
+        {/* Craft visual + one purpose */}
+        <View style={[styles.section, desktop && styles.sectionDesktop]}>
+          <FadeUp>
+            <Text style={styles.sectionEyebrow}>The craft</Text>
+            <Text style={[styles.sectionTitle, desktop && styles.sectionTitleLg]}>
+              Everything you need to build
+            </Text>
+            <Text style={styles.sectionSub}>
+              From planning to completion — one platform for the entire journey.
+            </Text>
+          </FadeUp>
+
+          <View style={[styles.craftRow, desktop && styles.craftRowDesktop]}>
+            <RevealMedia delay={100} style={[styles.craftImageWrap, desktop && styles.craftImageDesktop]}>
+              <Image source={CRAFT} style={styles.craftImage} contentFit="cover" transition={400} />
+            </RevealMedia>
+            <View style={[styles.featureCol, desktop && styles.featureColDesktop]}>
+              {features.map((f, i) => (
+                <FadeUp key={f.title} delay={120 + i * 70}>
+                  <View style={styles.featureRow}>
+                    <View style={styles.featureIcon}>
+                      <Ionicons name={f.icon} size={18} color={colors.primary} />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.featureTitle}>{f.title}</Text>
+                      <Text style={styles.featureBody}>{f.description}</Text>
+                    </View>
+                  </View>
+                </FadeUp>
+              ))}
+            </View>
+          </View>
+        </View>
+
+        {/* How it works */}
+        <View style={[styles.section, desktop && styles.sectionDesktop, styles.sectionAlt]}>
+          <FadeUp>
+            <Text style={styles.sectionEyebrow}>Process</Text>
+            <Text style={[styles.sectionTitle, desktop && styles.sectionTitleLg]}>How it works</Text>
+            <Text style={styles.sectionSub}>Four steps to your dream home.</Text>
+          </FadeUp>
+          <View style={[styles.stepsGrid, desktop && styles.stepsGridDesktop]}>
+            {steps.map((s, i) => (
+              <FadeUp key={s.step} delay={i * 80} style={[styles.step, desktop && styles.stepDesktop]}>
+                <Text style={styles.stepNum}>{s.step}</Text>
+                <Text style={styles.stepTitle}>{s.title}</Text>
+                <Text style={styles.stepBody}>{s.description}</Text>
+              </FadeUp>
+            ))}
+          </View>
+        </View>
+
+        {/* Categories */}
+        <View style={[styles.section, desktop && styles.sectionDesktop]}>
+          <FadeUp>
+            <Text style={styles.sectionEyebrow}>Coverage</Text>
+            <Text style={[styles.sectionTitle, desktop && styles.sectionTitleLg]}>
+              19+ construction categories
+            </Text>
+            <Text style={styles.sectionSub}>
+              Every aspect of your home, covered by verified professionals.
+            </Text>
+          </FadeUp>
+          <View style={styles.catGrid}>
+            {categories.map((c) => (
+              <View key={c} style={styles.catChip}>
+                <Text style={styles.catText}>{c}</Text>
+              </View>
+            ))}
             <Pressable
-              onPress={() => router.push(signedIn ? '/projects/new' : '/sign-up')}
-              style={styles.ctaPrimaryWrap}
+              onPress={() => router.push(signedIn ? '/categories' : '/sign-up')}
+              style={styles.catChipAccent}
             >
-              <LinearGradient colors={['#7c3aed', '#4f46e5']} style={styles.ctaPrimary}>
-                <Text style={styles.ctaPrimaryText}>Start Your Project</Text>
-                <Ionicons name="arrow-forward" size={16} color="#fff" />
-              </LinearGradient>
-            </Pressable>
-            <Pressable onPress={() => router.push(signedIn ? '/categories' : '/sign-up')} style={styles.ctaSecondary}>
-              <Text style={styles.ctaSecondaryText}>Explore Categories</Text>
+              <Text style={styles.catAccentText}>View all →</Text>
             </Pressable>
           </View>
         </View>
 
-        {/* Features */}
-        <Section title="Everything you need to build" subtitle="From planning to completion — one platform for your entire journey.">
-          <View style={[styles.grid, desktop && styles.grid3]}>
-            {features.map((f) => (
-              <View key={f.title} style={[styles.card, desktop && styles.cardThird]}>
-                <View style={styles.iconBox}>
-                  <Ionicons name={f.icon} size={22} color="#a78bfa" />
-                </View>
-                <Text style={styles.cardTitle}>{f.title}</Text>
-                <Text style={styles.cardBody}>{f.description}</Text>
-              </View>
-            ))}
-          </View>
-        </Section>
-
-        {/* How it works */}
-        <Section title="How it works" subtitle="Four simple steps to your dream home.">
-          <View style={[styles.grid, desktop && styles.grid4]}>
-            {steps.map((s) => (
-              <View key={s.step} style={[styles.card, desktop && styles.cardFourth]}>
-                <Text style={styles.stepNum}>{s.step}</Text>
-                <Text style={styles.cardTitle}>{s.title}</Text>
-                <Text style={styles.cardBody}>{s.description}</Text>
-              </View>
-            ))}
-          </View>
-        </Section>
-
-        {/* Categories */}
-        <Section
-          title="19+ Construction Categories"
-          subtitle="Every aspect of your home, covered by verified professionals."
-        >
-          <View style={styles.chips}>
-            {categories.map((c) => (
-              <View key={c} style={styles.chip}>
-                <Text style={styles.chipText}>{c}</Text>
-              </View>
-            ))}
-            <Pressable onPress={() => router.push('/categories')} style={styles.chipAccent}>
-              <Text style={styles.chipAccentText}>View all →</Text>
-            </Pressable>
-          </View>
-        </Section>
-
         {/* Testimonials */}
-        <Section title="What homeowners say">
-          <View style={[styles.grid, desktop && styles.grid3]}>
-            {testimonials.map((t) => (
-              <View key={t.name} style={[styles.card, desktop && styles.cardThird]}>
-                <Text style={styles.stars}>★★★★★</Text>
-                <Text style={styles.quote}>“{t.text}”</Text>
-                <Text style={styles.tName}>{t.name}</Text>
-                <Text style={styles.tCity}>{t.city}</Text>
-              </View>
+        <View style={[styles.section, desktop && styles.sectionDesktop]}>
+          <FadeUp>
+            <Text style={styles.sectionEyebrow}>Homeowners</Text>
+            <Text style={[styles.sectionTitle, desktop && styles.sectionTitleLg]}>
+              What builders say
+            </Text>
+          </FadeUp>
+          <View style={[styles.quoteGrid, desktop && styles.quoteGridDesktop]}>
+            {testimonials.map((t, i) => (
+              <FadeUp key={t.name} delay={i * 90} style={[styles.quote, desktop && styles.quoteDesktop]}>
+                <Text style={styles.quoteText}>“{t.text}”</Text>
+                <Text style={styles.quoteName}>{t.name}</Text>
+                <Text style={styles.quoteCity}>{t.city}</Text>
+              </FadeUp>
             ))}
           </View>
-        </Section>
+        </View>
 
-        {/* Bottom CTA */}
-        <View style={styles.bottomCta}>
-          <Text style={styles.bottomTitle}>Ready to build your dream home?</Text>
-          <Text style={styles.bottomSub}>Join thousands of homeowners planning smarter with BYOH.</Text>
-          <Pressable onPress={() => router.push('/sign-up')} style={styles.ctaPrimaryWrap}>
-            <LinearGradient colors={['#7c3aed', '#4f46e5']} style={styles.ctaPrimary}>
-              <Text style={styles.ctaPrimaryText}>Get Started Free</Text>
-            </LinearGradient>
-          </Pressable>
+        {/* Closing CTA */}
+        <View style={[styles.section, desktop && styles.sectionDesktop]}>
+          <FadeUp>
+            <View style={styles.closing}>
+              <Text style={styles.closingBrand}>BYOH</Text>
+              <Text style={styles.closingTitle}>Ready to build?</Text>
+              <Text style={styles.closingSub}>
+                Join homeowners planning smarter with Wenestu.
+              </Text>
+              <Pressable onPress={() => router.push('/sign-up')} style={styles.ctaPrimaryWrap}>
+                <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
+                  <Text style={styles.ctaPrimaryText}>Get Started Free</Text>
+                </LinearGradient>
+              </Pressable>
+            </View>
+          </FadeUp>
         </View>
 
         <Text style={styles.footer}>© {new Date().getFullYear()} BYOH — Build Your Own Home</Text>
@@ -215,45 +288,44 @@ function LandingNav({
   signedIn,
   onDashboard,
   desktop,
+  topInset,
 }: {
   signedIn: boolean;
   onDashboard: () => void;
   desktop: boolean;
+  topInset: number;
 }) {
   return (
-    <View style={styles.nav}>
+    <View style={[styles.nav, { paddingTop: topInset }]}>
       <View style={styles.navInner}>
-        <View style={styles.brand}>
-          <LinearGradient colors={['#7c3aed', '#4f46e5']} style={styles.logo}>
-            <Text style={styles.logoText}>B</Text>
+        <View style={styles.navBrand}>
+          <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navLogo}>
+            <Text style={styles.navLogoText}>B</Text>
           </LinearGradient>
-          <Text style={styles.brandText}>BYOH</Text>
+          <Text style={styles.navBrandText}>BYOH</Text>
         </View>
 
         {desktop ? (
           <View style={styles.navLinks}>
             <Text style={styles.navLink}>Features</Text>
-            <Text style={styles.navLink}>How it Works</Text>
-            <Text style={styles.navLink}>Categories</Text>
-            <Pressable onPress={() => router.push(signedIn ? '/categories' : '/sign-up')}>
-              <Text style={styles.navLink}>Explore</Text>
-            </Pressable>
+            <Text style={styles.navLink}>Process</Text>
+            <Text style={styles.navLink}>Coverage</Text>
           </View>
         ) : null}
 
         <View style={styles.navActions}>
           {signedIn ? (
-            <Pressable onPress={onDashboard} style={styles.navBtnSecondary}>
-              <Text style={styles.navBtnSecondaryText}>Dashboard</Text>
+            <Pressable onPress={onDashboard} style={styles.navGhostBtn}>
+              <Text style={styles.navGhostBtnText}>Dashboard</Text>
             </Pressable>
           ) : (
             <>
-              <Pressable onPress={() => router.push('/sign-in')} style={styles.navGhost}>
-                <Text style={styles.navGhostText}>Sign In</Text>
+              <Pressable onPress={() => router.push('/sign-in')} style={styles.navTextBtn}>
+                <Text style={styles.navTextBtnLabel}>Sign In</Text>
               </Pressable>
               <Pressable onPress={() => router.push('/sign-up')}>
-                <LinearGradient colors={['#7c3aed', '#4f46e5']} style={styles.navBtn}>
-                  <Text style={styles.navBtnText}>Get Started</Text>
+                <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navCta}>
+                  <Text style={styles.navCtaText}>Get Started</Text>
                 </LinearGradient>
               </Pressable>
             </>
@@ -264,223 +336,292 @@ function LandingNav({
   );
 }
 
-function Section({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
-      {subtitle ? <Text style={styles.sectionSub}>{subtitle}</Text> : null}
-      <View style={{ marginTop: spacing.xl }}>{children}</View>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#09090b' },
+  root: { flex: 1, backgroundColor: colors.background },
+
   nav: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     zIndex: 50,
+    backgroundColor: 'rgba(9,9,11,0.45)',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(255,255,255,0.1)',
-    backgroundColor: 'rgba(0,0,0,0.55)',
+    borderBottomColor: 'rgba(255,255,255,0.08)',
+    ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(16px)' } as object) : {}),
   },
   navInner: {
-    maxWidth: 1280,
+    height: 64,
+    maxWidth: 1200,
     width: '100%',
     alignSelf: 'center',
-    height: 64,
     paddingHorizontal: spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  logo: {
-    width: 36,
-    height: 36,
-    borderRadius: 12,
+  navBrand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  navLogo: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  logoText: { color: '#fff', fontWeight: '800', fontSize: 14 },
-  brandText: { color: '#fff', fontWeight: '800', fontSize: 20 },
-  navLinks: { flexDirection: 'row', alignItems: 'center', gap: 28 },
-  navLink: { color: '#9ca3af', fontSize: 14, fontWeight: '500' },
+  navLogoText: { color: '#fff', fontFamily: fonts.brand, fontSize: 15 },
+  navBrandText: {
+    color: '#fff',
+    fontFamily: fonts.brand,
+    fontSize: 20,
+    letterSpacing: -0.4,
+  },
+  navLinks: { flexDirection: 'row', gap: 28 },
+  navLink: { color: '#a1a1aa', fontFamily: fonts.sansMedium, fontSize: 14 },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  navGhost: { paddingHorizontal: 12, paddingVertical: 8 },
-  navGhostText: { color: '#a1a1aa', fontWeight: '600', fontSize: 14 },
-  navBtn: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10 },
-  navBtnText: { color: '#fff', fontWeight: '700', fontSize: 13 },
-  navBtnSecondary: {
+  navTextBtn: { paddingHorizontal: 10, paddingVertical: 8 },
+  navTextBtnLabel: { color: '#d4d4d8', fontFamily: fonts.sansSemi, fontSize: 14 },
+  navCta: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: radii.sm },
+  navCtaText: { color: '#fff', fontFamily: fonts.sansBold, fontSize: 13 },
+  navGhostBtn: {
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 10,
-    backgroundColor: colors.cardSolid,
+    borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: colors.border,
+    backgroundColor: 'rgba(255,255,255,0.04)',
   },
-  navBtnSecondaryText: { color: colors.foreground, fontWeight: '700', fontSize: 13 },
+  navGhostBtnText: { color: colors.foreground, fontFamily: fonts.sansBold, fontSize: 13 },
 
   hero: {
+    width: '100%',
+    justifyContent: 'flex-end',
+    overflow: 'hidden',
+  },
+  heroInner: {
     paddingHorizontal: spacing.lg,
-    paddingTop: 48,
-    paddingBottom: 64,
-    alignItems: 'center',
+    width: '100%',
+    alignSelf: 'center',
   },
-  heroDesktop: { paddingTop: 80, paddingBottom: 96 },
-  badge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(139,92,246,0.35)',
-    backgroundColor: 'rgba(139,92,246,0.12)',
-    paddingHorizontal: 16,
-    paddingVertical: 8,
+  brandHero: {
+    fontFamily: fonts.brand,
+    fontSize: 28,
+    letterSpacing: 4,
+    color: colors.white,
+    marginBottom: 16,
   },
-  badgeText: { color: '#c4b5fd', fontSize: 13, fontWeight: '600' },
-  h1: {
-    marginTop: 28,
-    color: '#fff',
-    fontSize: 40,
-    lineHeight: 46,
-    fontWeight: '800',
-    textAlign: 'center',
-    letterSpacing: -0.8,
-    maxWidth: 720,
+  brandHeroLg: { fontSize: 34, letterSpacing: 6 },
+  headline: {
+    fontFamily: fonts.sansExtra,
+    fontSize: 44,
+    lineHeight: 48,
+    letterSpacing: -1.4,
+    color: colors.white,
   },
-  h1Desktop: { fontSize: 64, lineHeight: 70 },
-  h1Grad: { color: '#a78bfa' },
+  headlineLg: { fontSize: 68, lineHeight: 72, letterSpacing: -2 },
+  headlineAccent: { color: '#c4b5fd' },
   lead: {
-    marginTop: 20,
-    color: '#9ca3af',
-    fontSize: 17,
-    lineHeight: 26,
-    textAlign: 'center',
-    maxWidth: 560,
+    marginTop: 18,
+    fontFamily: fonts.sans,
+    fontSize: 16,
+    lineHeight: 24,
+    color: 'rgba(250,250,250,0.78)',
+    maxWidth: 440,
   },
-  ctaRow: { marginTop: 36, gap: 12, width: '100%', maxWidth: 420 },
-  ctaRowDesktop: { flexDirection: 'row', justifyContent: 'center', maxWidth: 520 },
-  ctaPrimaryWrap: { borderRadius: 12, overflow: 'hidden' },
+  leadLg: { fontSize: 18, lineHeight: 28, maxWidth: 520 },
+  ctaRow: { marginTop: 28, gap: 12, width: '100%', maxWidth: 420 },
+  ctaRowDesktop: { flexDirection: 'row', alignItems: 'center', maxWidth: 520 },
+  ctaPrimaryWrap: { borderRadius: radii.sm, overflow: 'hidden', alignSelf: 'flex-start' },
   ctaPrimary: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
     gap: 8,
-    paddingVertical: 16,
+    paddingVertical: 15,
     paddingHorizontal: 22,
   },
-  ctaPrimaryText: { color: '#fff', fontWeight: '700', fontSize: 16 },
+  ctaPrimaryText: { color: '#fff', fontFamily: fonts.sansBold, fontSize: 15 },
   ctaSecondary: {
-    borderRadius: 12,
-    paddingVertical: 16,
+    borderRadius: radii.sm,
+    paddingVertical: 15,
     paddingHorizontal: 22,
-    alignItems: 'center',
-    backgroundColor: colors.cardSolid,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: 'rgba(255,255,255,0.18)',
+    backgroundColor: 'rgba(255,255,255,0.06)',
+    alignSelf: 'flex-start',
   },
-  ctaSecondaryText: { color: colors.foreground, fontWeight: '700', fontSize: 15 },
+  ctaSecondaryText: { color: colors.white, fontFamily: fonts.sansSemi, fontSize: 15 },
 
   section: {
     paddingHorizontal: spacing.lg,
-    paddingVertical: 56,
-    maxWidth: 1280,
+    paddingVertical: 64,
+    maxWidth: 1100,
     width: '100%',
     alignSelf: 'center',
   },
+  sectionDesktop: { paddingVertical: 88 },
+  sectionAlt: {
+    backgroundColor: 'rgba(255,255,255,0.02)',
+    maxWidth: undefined,
+    width: '100%',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.border,
+  },
+  sectionEyebrow: {
+    fontFamily: fonts.sansSemi,
+    fontSize: 12,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+    color: colors.primary,
+    marginBottom: 10,
+  },
   sectionTitle: {
-    color: '#fff',
-    fontSize: 32,
-    fontWeight: '800',
-    textAlign: 'center',
+    fontFamily: fonts.sansExtra,
+    fontSize: 30,
+    letterSpacing: -0.6,
+    color: colors.foreground,
+    marginBottom: 10,
   },
+  sectionTitleLg: { fontSize: 40, letterSpacing: -1 },
   sectionSub: {
-    color: '#9ca3af',
-    textAlign: 'center',
-    marginTop: 12,
-    fontSize: 15,
+    fontFamily: fonts.sans,
+    fontSize: 16,
+    lineHeight: 24,
+    color: colors.muted,
+    maxWidth: 520,
+    marginBottom: 36,
   },
-  grid: { gap: 16 },
-  grid3: { flexDirection: 'row', flexWrap: 'wrap' },
-  grid4: { flexDirection: 'row', flexWrap: 'wrap' },
-  card: {
-    backgroundColor: 'rgba(255,255,255,0.04)',
+
+  craftRow: { gap: 28 },
+  craftRowDesktop: { flexDirection: 'row', alignItems: 'stretch', gap: 40 },
+  craftImageWrap: {
+    borderRadius: radii.xl,
+    overflow: 'hidden',
+    height: 280,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 20,
-    padding: spacing.lg,
+    borderColor: colors.border,
   },
-  cardThird: { width: '31%', minWidth: 240, flexGrow: 1 },
-  cardFourth: { width: '23%', minWidth: 200, flexGrow: 1 },
-  iconBox: {
-    width: 48,
-    height: 48,
-    borderRadius: 14,
-    backgroundColor: 'rgba(139,92,246,0.2)',
+  craftImageDesktop: { flex: 1.1, height: 420 },
+  craftImage: { width: '100%', height: '100%' },
+  featureCol: { gap: 18 },
+  featureColDesktop: { flex: 1, justifyContent: 'center' },
+  featureRow: { flexDirection: 'row', gap: 14, alignItems: 'flex-start' },
+  featureIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: colors.primaryMuted,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cardTitle: { color: '#fff', fontWeight: '700', fontSize: 17, marginTop: 14 },
-  cardBody: { color: '#9ca3af', fontSize: 14, lineHeight: 21, marginTop: 8 },
-  stepNum: { color: 'rgba(139,92,246,0.35)', fontSize: 36, fontWeight: '800' },
-
-  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10 },
-  chip: {
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-    backgroundColor: 'rgba(255,255,255,0.05)',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
+  featureTitle: {
+    fontFamily: fonts.sansBold,
+    fontSize: 16,
+    color: colors.foreground,
+    marginBottom: 4,
   },
-  chipText: { color: '#d1d5db', fontSize: 13 },
-  chipAccent: {
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: 'rgba(139,92,246,0.35)',
-    backgroundColor: 'rgba(139,92,246,0.12)',
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-  },
-  chipAccentText: { color: '#c4b5fd', fontSize: 13, fontWeight: '600' },
+  featureBody: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 20, color: colors.muted },
 
-  stars: { color: '#fbbf24', fontSize: 14 },
-  quote: { color: '#d1d5db', marginTop: 12, lineHeight: 22 },
-  tName: { color: '#fff', fontWeight: '700', marginTop: 14 },
-  tCity: { color: '#6b7280', fontSize: 13, marginTop: 2 },
-
-  bottomCta: {
-    marginHorizontal: spacing.lg,
-    marginVertical: 40,
-    maxWidth: 800,
+  stepsGrid: { gap: 16 },
+  stepsGridDesktop: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    maxWidth: 1100,
     alignSelf: 'center',
     width: '100%',
-    borderRadius: 28,
+  },
+  step: {
+    padding: spacing.lg,
+    borderRadius: radii.lg,
     borderWidth: 1,
-    borderColor: 'rgba(139,92,246,0.25)',
-    backgroundColor: 'rgba(109,40,217,0.18)',
-    padding: 40,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSolid,
+  },
+  stepDesktop: { width: '23%', minWidth: 200, flexGrow: 1 },
+  stepNum: {
+    fontFamily: fonts.brand,
+    fontSize: 32,
+    color: 'rgba(129,140,248,0.35)',
+    marginBottom: 12,
+  },
+  stepTitle: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.foreground, marginBottom: 6 },
+  stepBody: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, color: colors.muted },
+
+  catGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  catChip: {
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: 'rgba(255,255,255,0.03)',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  catText: { color: '#d4d4d8', fontFamily: fonts.sansMedium, fontSize: 13 },
+  catChipAccent: {
+    borderRadius: radii.sm,
+    borderWidth: 1,
+    borderColor: 'rgba(129,140,248,0.35)',
+    backgroundColor: colors.primaryMuted,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  catAccentText: { color: colors.primaryHover, fontFamily: fonts.sansSemi, fontSize: 13 },
+
+  quoteGrid: { gap: 14, marginTop: 8 },
+  quoteGridDesktop: { flexDirection: 'row', flexWrap: 'wrap' },
+  quote: {
+    padding: spacing.lg,
+    borderRadius: radii.lg,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.cardSolid,
+  },
+  quoteDesktop: { width: '31%', minWidth: 240, flexGrow: 1 },
+  quoteText: {
+    fontFamily: fonts.sans,
+    fontSize: 15,
+    lineHeight: 23,
+    color: '#e4e4e7',
+    marginBottom: 18,
+  },
+  quoteName: { fontFamily: fonts.sansBold, fontSize: 14, color: colors.foreground },
+  quoteCity: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2 },
+
+  closing: {
+    borderRadius: radii.xxl,
+    borderWidth: 1,
+    borderColor: 'rgba(129,140,248,0.22)',
+    backgroundColor: 'rgba(99,102,241,0.08)',
+    paddingVertical: 48,
+    paddingHorizontal: 28,
     alignItems: 'center',
     gap: 12,
   },
-  bottomTitle: { color: '#fff', fontSize: 28, fontWeight: '800', textAlign: 'center' },
-  bottomSub: { color: '#d1d5db', textAlign: 'center', marginBottom: 8 },
+  closingBrand: {
+    fontFamily: fonts.brand,
+    fontSize: 18,
+    letterSpacing: 4,
+    color: colors.primary,
+  },
+  closingTitle: {
+    fontFamily: fonts.sansExtra,
+    fontSize: 32,
+    letterSpacing: -0.8,
+    color: colors.foreground,
+    textAlign: 'center',
+  },
+  closingSub: {
+    fontFamily: fonts.sans,
+    fontSize: 15,
+    color: colors.muted,
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+
   footer: {
     textAlign: 'center',
-    color: '#6b7280',
+    color: '#52525b',
+    fontFamily: fonts.sans,
     fontSize: 12,
-    paddingBottom: 24,
+    paddingBottom: 28,
   },
 });

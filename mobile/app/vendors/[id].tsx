@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
   bio: { color: colors.muted, lineHeight: 22, textAlign: 'center', marginBottom: spacing.md },
   price: { color: colors.accent, fontWeight: '700', textAlign: 'center', marginBottom: spacing.md },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: spacing.xl },
-  chip: { backgroundColor: colors.cardSolid, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radii.pill },
+  chip: { backgroundColor: colors.cardSolid, paddingHorizontal: 12, paddingVertical: 8, borderRadius: radii.sm },
   chipText: { color: colors.muted, fontSize: 12 },
   actions: { gap: 10 },
   primary: {

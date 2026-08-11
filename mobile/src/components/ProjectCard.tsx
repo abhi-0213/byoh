@@ -1,4 +1,4 @@
-import { colors, formatINR, radii, spacing } from '@/theme';
+import { colors, fonts, formatINR, radii, spacing } from '@/theme';
 import type { Project } from '@/types';
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -14,7 +14,9 @@ export function ProjectCard({ project }: { project: Project }) {
         <Text style={styles.meta}>
           {project.city} · {project.built_up_area} sqft · {project.floors} floors
         </Text>
-        {project.budget ? <Text style={styles.budget}>{formatINR(project.budget)} budget</Text> : null}
+        {project.budget ? (
+          <Text style={styles.budget}>{formatINR(project.budget)} budget</Text>
+        ) : null}
         <View style={styles.track}>
           <View style={[styles.fill, { width: `${project.progress}%` }]} />
         </View>
@@ -35,27 +37,27 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   row: { flexDirection: 'row', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' },
-  name: { flex: 1, color: colors.foreground, fontSize: 17, fontWeight: '700' },
+  name: { flex: 1, color: colors.foreground, fontSize: 17, fontFamily: fonts.sansBold },
   badge: {
     color: colors.primary,
     backgroundColor: colors.primaryMuted,
     overflow: 'hidden',
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: radii.pill,
+    borderRadius: 8,
     fontSize: 11,
-    fontWeight: '600',
+    fontFamily: fonts.sansSemi,
     textTransform: 'capitalize',
   },
-  meta: { color: colors.muted, fontSize: 13 },
-  budget: { color: colors.accent, fontSize: 13, fontWeight: '600' },
+  meta: { color: colors.muted, fontSize: 13, fontFamily: fonts.sans },
+  budget: { color: colors.accent, fontSize: 13, fontFamily: fonts.sansSemi },
   track: {
     height: 6,
-    borderRadius: 99,
+    borderRadius: 3,
     backgroundColor: colors.mutedBg,
     overflow: 'hidden',
     marginTop: 8,
   },
-  fill: { height: '100%', backgroundColor: colors.primaryStrong, borderRadius: 99 },
-  progress: { color: colors.muted, fontSize: 12, marginTop: 4 },
+  fill: { height: '100%', backgroundColor: colors.primaryStrong, borderRadius: 3 },
+  progress: { color: colors.muted, fontSize: 12, marginTop: 4, fontFamily: fonts.sansMedium },
 });

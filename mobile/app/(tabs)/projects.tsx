@@ -5,7 +5,7 @@ import { useAuth } from '@/auth';
 import { useIsDesktop } from '@/layout';
 import { MOCK_PROJECTS } from '@/mock-data';
 import { projectService } from '@/services';
-import { colors, radii, spacing } from '@/theme';
+import { colors, fonts, radii, spacing } from '@/theme';
 import type { Project } from '@/types';
 import { useRemoteData } from '@/useRemoteData';
 import { Ionicons } from '@expo/vector-icons';
@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: spacing.lg,
   },
-  title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
-  sub: { color: colors.muted, fontSize: 13, marginTop: 2 },
+  title: { color: colors.foreground, fontSize: 30, fontFamily: fonts.sansExtra, letterSpacing: -0.5 },
+  sub: { color: colors.muted, fontSize: 13, marginTop: 2, fontFamily: fonts.sans },
   banner: {
     color: colors.warning,
     backgroundColor: 'rgba(245,158,11,0.12)',

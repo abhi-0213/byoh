@@ -1,16 +1,12 @@
 import { useAuth } from '@/auth';
 import { AuthScreen } from '@/components/AuthScreen';
-import { colors, radii } from '@/theme';
+import { colors, fonts, radii } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
-/**
- * Visual parity with Clerk <SignUp /> on byoh-web (gradient + dark card).
- * Dev auth: any submit enters the app until Clerk Expo keys are wired.
- */
 export default function SignUpScreen() {
   const { enterApp } = useAuth();
   const [email, setEmail] = useState('');
@@ -25,7 +21,7 @@ export default function SignUpScreen() {
   return (
     <AuthScreen
       title="Create your account"
-      subtitle="Welcome! Please fill in the details to get started."
+      subtitle="Welcome — fill in the details to start building with Wenestu."
       footer={
         <Pressable onPress={() => router.push('/sign-in')}>
           <Text style={styles.switch}>
@@ -63,14 +59,10 @@ export default function SignUpScreen() {
       />
 
       <Pressable onPress={submit} style={styles.submitWrap}>
-        <LinearGradient colors={['#7c3aed', '#4f46e5']} style={styles.submit}>
+        <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.submit}>
           <Text style={styles.submitText}>Continue</Text>
         </LinearGradient>
       </Pressable>
-
-      <Text style={styles.legal}>
-        By continuing, you agree to BYOH's Terms of Service and Privacy Policy.
-      </Text>
     </AuthScreen>
   );
 }
@@ -108,42 +100,37 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 10,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: colors.borderStrong,
     borderRadius: radii.md,
     paddingVertical: 14,
     backgroundColor: 'rgba(255,255,255,0.03)',
   },
-  oauthText: { color: '#fafafa', fontWeight: '600', fontSize: 14 },
-  divider: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    marginVertical: 18,
+  oauthText: { color: colors.foreground, fontFamily: fonts.sansSemi, fontSize: 14 },
+  divider: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 18 },
+  line: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
+  or: {
+    color: '#71717a',
+    fontSize: 11,
+    fontFamily: fonts.sansSemi,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
   },
-  line: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(255,255,255,0.12)' },
-  or: { color: '#71717a', fontSize: 12, fontWeight: '600', textTransform: 'uppercase' },
   field: { gap: 6, marginBottom: 14 },
-  label: { color: '#e4e4e7', fontSize: 13, fontWeight: '600' },
+  label: { color: '#e4e4e7', fontFamily: fonts.sansSemi, fontSize: 13 },
   input: {
-    backgroundColor: '#09090b',
+    backgroundColor: colors.ink,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
+    borderColor: colors.border,
     borderRadius: 10,
     paddingHorizontal: 14,
     paddingVertical: 13,
-    color: '#fafafa',
+    color: colors.foreground,
+    fontFamily: fonts.sans,
     fontSize: 15,
   },
   submitWrap: { marginTop: 6, borderRadius: 10, overflow: 'hidden' },
   submit: { paddingVertical: 14, alignItems: 'center' },
-  submitText: { color: '#fff', fontWeight: '700', fontSize: 15 },
-  legal: {
-    color: '#71717a',
-    fontSize: 11,
-    lineHeight: 16,
-    textAlign: 'center',
-    marginTop: 14,
-  },
-  switch: { color: colors.muted, textAlign: 'center', fontSize: 14 },
-  switchLink: { color: '#a78bfa', fontWeight: '700' },
+  submitText: { color: '#fff', fontFamily: fonts.sansBold, fontSize: 15 },
+  switch: { color: colors.muted, textAlign: 'center', fontFamily: fonts.sans, fontSize: 14 },
+  switchLink: { color: colors.accent, fontFamily: fonts.sansBold },
 });

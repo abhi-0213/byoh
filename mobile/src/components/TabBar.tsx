@@ -1,6 +1,6 @@
 import { BrandMark } from '@/components/BrandMark';
 import { SIDEBAR_WIDTH, useIsDesktop } from '@/layout';
-import { colors, radii, spacing } from '@/theme';
+import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
@@ -21,7 +21,6 @@ type TabBarProps = {
   };
 };
 
-/** Same icons/order as frontend AppShell navItems */
 const icons: Record<string, keyof typeof Ionicons.glyphMap> = {
   home: 'home',
   companion: 'hardware-chip',
@@ -48,7 +47,6 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
     }
   };
 
-  // Desktop: full sidebar like byoh-web AppSidebar
   if (desktop) {
     return (
       <View style={styles.sidebar}>
@@ -65,19 +63,14 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
               <Pressable
                 key={route.key}
                 onPress={() => onPress(route, focused)}
-                style={StyleSheet.flatten([styles.sideItem, focused ? styles.sideItemActive : null])}
+                style={[styles.sideItem, focused ? styles.sideItemActive : null]}
               >
                 <Ionicons
                   name={focused ? icon : outline}
                   size={18}
                   color={focused ? colors.primary : colors.muted}
                 />
-                <Text
-                  style={StyleSheet.flatten([
-                    styles.sideLabel,
-                    focused ? styles.sideLabelActive : null,
-                  ])}
-                >
+                <Text style={[styles.sideLabel, focused ? styles.sideLabelActive : null]}>
                   {label}
                 </Text>
               </Pressable>
@@ -89,12 +82,11 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
     );
   }
 
-  // Mobile: first 5 tabs like web MobileBottomNav
   const mobileRoutes = state.routes.slice(0, 5);
 
   return (
-    <View style={StyleSheet.flatten([styles.wrap, { paddingBottom: Math.max(insets.bottom, 8) }])}>
-      <BlurView intensity={Platform.OS === 'web' ? 30 : 60} tint="dark" style={styles.bar}>
+    <View style={[styles.wrap, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      <BlurView intensity={Platform.OS === 'web' ? 28 : 55} tint="dark" style={styles.bar}>
         {mobileRoutes.map((route) => {
           const index = state.routes.findIndex((r) => r.key === route.key);
           const focused = state.index === index;
@@ -110,7 +102,7 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
                   color={focused ? colors.primary : colors.muted}
                 />
                 <Text
-                  style={StyleSheet.flatten([styles.label, focused ? styles.labelActive : null])}
+                  style={[styles.label, focused ? styles.labelActive : null]}
                   numberOfLines={1}
                 >
                   {label}
@@ -136,7 +128,7 @@ const styles = StyleSheet.create({
   },
   bar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(9,9,11,0.92)',
+    backgroundColor: 'rgba(9,9,11,0.88)',
     paddingTop: 6,
     paddingHorizontal: 4,
   },
@@ -147,7 +139,7 @@ const styles = StyleSheet.create({
     gap: 2,
     paddingVertical: 6,
   },
-  label: { color: colors.muted, fontSize: 9, fontWeight: '600' },
+  label: { color: colors.muted, fontSize: 9, fontFamily: fonts.sansSemi },
   labelActive: { color: colors.primary },
 
   sidebar: {
@@ -174,11 +166,12 @@ const styles = StyleSheet.create({
     borderRadius: radii.md,
   },
   sideItemActive: { backgroundColor: colors.primaryMuted },
-  sideLabel: { color: colors.muted, fontSize: 14, fontWeight: '600' },
+  sideLabel: { color: colors.muted, fontSize: 14, fontFamily: fonts.sansSemi },
   sideLabelActive: { color: colors.primary },
   sidebarFoot: {
     color: colors.muted,
     fontSize: 11,
+    fontFamily: fonts.sans,
     paddingHorizontal: spacing.lg,
     marginTop: spacing.md,
   },

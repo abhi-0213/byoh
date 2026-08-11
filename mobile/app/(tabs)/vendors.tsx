@@ -5,7 +5,7 @@ import { useIsDesktop } from '@/layout';
 import { mapVendor } from '@/mappers';
 import { MOCK_VENDORS } from '@/mock-data';
 import { vendorService } from '@/services';
-import { colors, spacing } from '@/theme';
+import { colors, fonts, spacing } from '@/theme';
 import type { Vendor } from '@/types';
 import { useRemoteData } from '@/useRemoteData';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
@@ -52,8 +52,8 @@ export default function VendorsScreen() {
 }
 
 const styles = StyleSheet.create({
-  title: { color: colors.foreground, fontSize: 30, fontWeight: '800' },
-  sub: { color: colors.muted, fontSize: 14, marginTop: 6, marginBottom: spacing.md },
+  title: { color: colors.foreground, fontSize: 30, fontFamily: fonts.sansExtra, letterSpacing: -0.5 },
+  sub: { color: colors.muted, fontSize: 14, marginTop: 6, marginBottom: spacing.md, fontFamily: fonts.sans },
   banner: { color: colors.warning, marginBottom: spacing.md, fontSize: 12 },
   filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: spacing.lg },
   chip: {
