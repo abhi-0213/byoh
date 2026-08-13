@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { QuotationDocument } from "@/components/quotations/quotation-document";
 import { QuotationActions } from "@/components/quotations/quotation-actions";
+import { RecordPaymentDialog } from "@/components/quotations/record-payment-dialog";
+import { PaymentHistory } from "@/components/quotations/payment-history";
 import { toQuotationDocumentData } from "@/lib/quotation-data";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +32,7 @@ export default async function QuotationDetailPage({
   }
 
   const documentData = toQuotationDocumentData(business, quotation);
+  const outstanding = Math.max(documentData.quotation.total - documentData.paid, 0);
 
   return (
     <div className="space-y-6">
@@ -40,10 +43,28 @@ export default async function QuotationDetailPage({
             Back to quotations
           </Link>
         </Button>
-        <QuotationActions quotationId={quotation.id} status={quotation.status} />
+        <div className="flex flex-wrap gap-2">
+          <RecordPaymentDialog quotationId={quotation.id} outstanding={outstanding} />
+          <QuotationActions quotationId={quotation.id} status={quotation.status} />
+        </div>
       </div>
 
       <QuotationDocument data={documentData} />
+
+      <PaymentHistory
+        quotationId={quotation.id}
+        payments={quotation.payments
+          .slice()
+          .sort((a, b) => b.paymentDate.getTime() - a.paymentDate.getTime())
+          .map((p) => ({
+            id: p.id,
+            amount: Number(p.amount),
+            paymentDate: p.paymentDate,
+            paymentMethod: p.paymentMethod,
+            reference: p.reference,
+            notes: p.notes,
+          }))}
+      />
     </div>
   );
 }
