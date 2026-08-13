@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Copy, Loader2, PencilLine, Send } from "lucide-react";
+import { Copy, Download, Loader2, PencilLine, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { markQuotationAsSent, duplicateQuotation } from "@/app/(app)/quotations/actions";
 import type { QuotationStatus } from "@/generated/prisma/enums";
@@ -45,6 +45,12 @@ export function QuotationActions({
 
   return (
     <div className="flex flex-wrap gap-2">
+      <Button asChild variant="outline" className="gap-2">
+        <a href={`/quotations/${quotationId}/pdf`} target="_blank" rel="noopener noreferrer">
+          <Download className="size-4" />
+          Download PDF
+        </a>
+      </Button>
       {status === "DRAFT" && (
         <Button onClick={onMarkAsSent} disabled={pending !== null} className="gap-2">
           {pending === "send" ? (

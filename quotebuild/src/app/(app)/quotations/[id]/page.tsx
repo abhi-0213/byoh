@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { QuotationDocument } from "@/components/quotations/quotation-document";
 import { QuotationActions } from "@/components/quotations/quotation-actions";
+import { toQuotationDocumentData } from "@/lib/quotation-data";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ export default async function QuotationDetailPage({
     notFound();
   }
 
-  const paid = quotation.payments.reduce((sum, p) => sum + Number(p.amount), 0);
+  const documentData = toQuotationDocumentData(business, quotation);
 
   return (
     <div className="space-y-6">
@@ -42,51 +43,7 @@ export default async function QuotationDetailPage({
         <QuotationActions quotationId={quotation.id} status={quotation.status} />
       </div>
 
-      <QuotationDocument
-        data={{
-          business: {
-            businessName: business.businessName,
-            address: business.address,
-            city: business.city,
-            state: business.state,
-            pincode: business.pincode,
-            phone: business.phone,
-            email: business.email,
-            gstin: business.gstin,
-            logoUrl: business.logoUrl,
-          },
-          customer: {
-            name: quotation.customer.name,
-            phone: quotation.customer.phone,
-            address: quotation.customer.address,
-            city: quotation.customer.city,
-          },
-          quotation: {
-            quotationNumber: quotation.quotationNumber,
-            title: quotation.title,
-            description: quotation.description,
-            createdAt: quotation.createdAt,
-            validUntil: quotation.validUntil,
-            status: quotation.status,
-            subtotal: Number(quotation.subtotal),
-            discount: Number(quotation.discount),
-            taxPercent: Number(quotation.taxPercent),
-            tax: Number(quotation.tax),
-            total: Number(quotation.total),
-            notes: quotation.notes,
-            termsAndConditions: quotation.termsAndConditions,
-          },
-          items: quotation.items.map((item) => ({
-            name: item.name,
-            description: item.description,
-            quantity: Number(item.quantity),
-            unit: item.unit,
-            rate: Number(item.rate),
-            amount: Number(item.amount),
-          })),
-          paid,
-        }}
-      />
+      <QuotationDocument data={documentData} />
     </div>
   );
 }
