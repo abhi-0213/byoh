@@ -1,0 +1,165 @@
+// QuoteBuild — Prisma schema
+// Learn more: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// A business/user account. One row per authenticated Clerk user.
+/// All other data is scoped to a Business via `userId`.
+model Business {
+  id           String   @id @default(cuid())
+  clerkUserId  String   @unique
+  businessName String
+  ownerName    String
+  phone        String
+  email        String
+  address      String?
+  city         String?
+  state        String?
+  pincode      String?
+  gstin        String?
+  logoUrl      String?
+
+  // Quotation defaults (Settings)
+  defaultValidityDays Int     @default(15)
+  defaultTaxPercent   Decimal @default(0) @db.Decimal(6, 2)
+  defaultNotes        String?
+  defaultTerms        String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  customers  Customer[]
+  quotations Quotation[]
+
+  @@map("businesses")
+}
+
+model Customer {
+  id     String @id @default(cuid())
+  userId String
+
+  business Business @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name    String
+  phone   String
+  email   String?
+  address String?
+  city    String?
+  notes   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotations Quotation[]
+
+  @@index([userId])
+  @@map("customers")
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  VIEWED
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+model Quotation {
+  id     String @id @default(cuid())
+  userId String
+
+  business   Business @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  /// Human-facing sequential number, e.g. QT-2026-001 (unique per business)
+  quotationNumber String
+
+  /// Opaque, unguessable identifier used in the public share URL (/quote/[publicId])
+  publicId String @unique @default(cuid())
+
+  title       String
+  description String?
+
+  subtotal Decimal @default(0) @db.Decimal(12, 2)
+  discount Decimal @default(0) @db.Decimal(12, 2)
+  taxPercent Decimal @default(0) @db.Decimal(6, 2)
+  tax      Decimal @default(0) @db.Decimal(12, 2)
+  total    Decimal @default(0) @db.Decimal(12, 2)
+
+  validUntil DateTime
+  status     QuotationStatus @default(DRAFT)
+
+  notes               String?
+  termsAndConditions  String?
+
+  sentAt     DateTime?
+  viewedAt   DateTime?
+  acceptedAt DateTime?
+  rejectedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items    QuotationItem[]
+  payments Payment[]
+
+  @@unique([userId, quotationNumber])
+  @@index([userId])
+  @@index([customerId])
+  @@map("quotations")
+}
+
+model QuotationItem {
+  id          String    @id @default(cuid())
+  quotationId String
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  name        String
+  description String?
+  quantity    Decimal @db.Decimal(12, 2)
+  unit        String
+  rate        Decimal @db.Decimal(12, 2)
+  amount      Decimal @db.Decimal(12, 2)
+
+  /// Preserves the order items were entered in
+  sortOrder Int @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([quotationId])
+  @@map("quotation_items")
+}
+
+enum PaymentMethod {
+  CASH
+  BANK_TRANSFER
+  UPI
+  CHEQUE
+  OTHER
+}
+
+model Payment {
+  id          String    @id @default(cuid())
+  quotationId String
+  quotation   Quotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  amount        Decimal       @db.Decimal(12, 2)
+  paymentDate   DateTime
+  paymentMethod PaymentMethod
+  reference     String?
+  notes         String?
+
+  createdAt DateTime @default(now())
+
+  @@index([quotationId])
+  @@map("payments")
+}
