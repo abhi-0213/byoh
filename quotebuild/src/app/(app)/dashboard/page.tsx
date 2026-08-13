@@ -5,7 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { EmptyState } from "@/components/empty-state";
-import { QuotationStatusBadge } from "@/components/quotation-status-badge";
+import { QuotationStatusBadge, STATUS_LABEL } from "@/components/quotation-status-badge";
+import { RecentActivity, type ActivityItem } from "@/components/dashboard/recent-activity";
 import { formatINR, formatDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -20,21 +21,51 @@ function greeting() {
 export default async function DashboardPage() {
   const business = await requireBusiness();
 
-  const [total, pending, accepted, quotations] = await Promise.all([
-    prisma.quotation.count({ where: { userId: business.id } }),
-    prisma.quotation.count({
-      where: { userId: business.id, status: { in: ["SENT", "VIEWED"] } },
-    }),
-    prisma.quotation.count({
-      where: { userId: business.id, status: "ACCEPTED" },
-    }),
-    prisma.quotation.findMany({
-      where: { userId: business.id },
-      orderBy: { createdAt: "desc" },
-      take: 5,
-      include: { customer: true, payments: true },
-    }),
-  ]);
+  const [total, pending, accepted, quotations, recentPayments, recentStatusChanges] =
+    await Promise.all([
+      prisma.quotation.count({ where: { userId: business.id } }),
+      prisma.quotation.count({
+        where: { userId: business.id, status: { in: ["SENT", "VIEWED"] } },
+      }),
+      prisma.quotation.count({
+        where: { userId: business.id, status: "ACCEPTED" },
+      }),
+      prisma.quotation.findMany({
+        where: { userId: business.id },
+        orderBy: { createdAt: "desc" },
+        take: 5,
+        include: { customer: true, payments: true },
+      }),
+      prisma.payment.findMany({
+        where: { quotation: { userId: business.id } },
+        orderBy: { createdAt: "desc" },
+        take: 5,
+        include: { quotation: { include: { customer: true } } },
+      }),
+      prisma.quotation.findMany({
+        where: { userId: business.id, status: { not: "DRAFT" } },
+        orderBy: { updatedAt: "desc" },
+        take: 5,
+        include: { customer: true },
+      }),
+    ]);
+
+  const activity: ActivityItem[] = [
+    ...recentPayments.map((p) => ({
+      id: `payment-${p.id}`,
+      quotationId: p.quotationId,
+      at: p.createdAt,
+      text: `${formatINR(p.amount)} payment recorded for ${p.quotation.customer.name} (${p.quotation.quotationNumber})`,
+    })),
+    ...recentStatusChanges.map((q) => ({
+      id: `status-${q.id}`,
+      quotationId: q.id,
+      at: q.updatedAt,
+      text: `${q.quotationNumber} for ${q.customer.name} is now ${STATUS_LABEL[q.status]}`,
+    })),
+  ]
+    .sort((a, b) => b.at.getTime() - a.at.getTime())
+    .slice(0, 6);
 
   const outstanding = quotations.reduce((sum: number, q) => {
     if (q.status !== "ACCEPTED" && q.status !== "SENT" && q.status !== "VIEWED") {
@@ -141,6 +172,8 @@ export default async function DashboardPage() {
           )}
         </CardContent>
       </Card>
+
+      <RecentActivity items={activity} />
     </div>
   );
 }

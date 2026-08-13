@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import type { QuotationStatus } from "@/generated/prisma/enums";
 
-const STATUS_LABEL: Record<QuotationStatus, string> = {
+export const STATUS_LABEL: Record<QuotationStatus, string> = {
   DRAFT: "Draft",
   SENT: "Sent",
   VIEWED: "Viewed",

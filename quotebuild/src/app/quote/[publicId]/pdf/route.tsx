@@ -20,7 +20,7 @@ export async function GET(
     },
   });
 
-  if (!quotation) {
+  if (!quotation || quotation.status === "DRAFT") {
     return NextResponse.json({ error: "Quotation not found" }, { status: 404 });
   }
 

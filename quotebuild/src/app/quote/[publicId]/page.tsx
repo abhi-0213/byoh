@@ -24,7 +24,9 @@ export default async function PublicQuotationPage({
     },
   });
 
-  if (!quotation) {
+  if (!quotation || quotation.status === "DRAFT") {
+    // Draft quotations haven't been sent yet — treat the link as not found
+    // rather than exposing unfinished work, even though publicId is unguessable.
     notFound();
   }
 
