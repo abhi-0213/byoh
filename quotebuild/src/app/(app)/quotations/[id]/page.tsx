@@ -8,7 +8,14 @@ import { QuotationDocument } from "@/components/quotations/quotation-document";
 import { QuotationActions } from "@/components/quotations/quotation-actions";
 import { RecordPaymentDialog } from "@/components/quotations/record-payment-dialog";
 import { PaymentHistory } from "@/components/quotations/payment-history";
+import { WhatsAppShareButton, PaymentReminderButton } from "@/components/quotations/whatsapp-buttons";
 import { toQuotationDocumentData } from "@/lib/quotation-data";
+import {
+  buildQuotationShareUrl,
+  buildQuotationShareMessage,
+  buildPaymentReminderMessage,
+  buildWhatsAppLink,
+} from "@/lib/whatsapp";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +41,30 @@ export default async function QuotationDetailPage({
   const documentData = toQuotationDocumentData(business, quotation);
   const outstanding = Math.max(documentData.quotation.total - documentData.paid, 0);
 
+  const shareUrl = buildQuotationShareUrl(quotation.publicId);
+  const shareLink = buildWhatsAppLink(
+    quotation.customer.phone,
+    buildQuotationShareMessage({
+      customerName: quotation.customer.name,
+      projectTitle: quotation.title,
+      quotationNumber: quotation.quotationNumber,
+      total: documentData.quotation.total,
+      publicUrl: shareUrl,
+      businessName: business.businessName,
+    })
+  );
+  const reminderLink = buildWhatsAppLink(
+    quotation.customer.phone,
+    buildPaymentReminderMessage({
+      customerName: quotation.customer.name,
+      quotationNumber: quotation.quotationNumber,
+      total: documentData.quotation.total,
+      paid: documentData.paid,
+      outstanding,
+      businessName: business.businessName,
+    })
+  );
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -44,6 +75,8 @@ export default async function QuotationDetailPage({
           </Link>
         </Button>
         <div className="flex flex-wrap gap-2">
+          <WhatsAppShareButton href={shareLink} />
+          {outstanding > 0 && <PaymentReminderButton href={reminderLink} />}
           <RecordPaymentDialog quotationId={quotation.id} outstanding={outstanding} />
           <QuotationActions quotationId={quotation.id} status={quotation.status} />
         </div>
