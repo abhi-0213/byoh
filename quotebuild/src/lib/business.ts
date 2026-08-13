@@ -5,6 +5,12 @@ import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import type { Business } from "@/generated/prisma/client";
 
+export const DEFAULT_TERMS = `1. This quotation is valid until the date mentioned above.
+2. Prices are subject to change after the validity period.
+3. 50% advance payment is required to begin work, balance on completion.
+4. Any changes to the scope of work may affect the final price.
+5. Material wastage, if any, will be billed separately.`;
+
 /**
  * Every database row is scoped to a Business by `userId` (the Business.id,
  * never the raw Clerk id). This helper is the ONLY place that is allowed to
@@ -42,6 +48,7 @@ export async function requireBusiness(): Promise<Business> {
       ownerName,
       phone: user?.phoneNumbers[0]?.phoneNumber ?? "",
       email,
+      defaultTerms: DEFAULT_TERMS,
     },
   });
 }
