@@ -10,11 +10,12 @@ BYOH is **not** a contractor marketplace or real estate platform. It's a constru
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Next.js 15+, React 19, TypeScript, Tailwind CSS, shadcn/ui-style components, Framer Motion, React Hook Form, Zod, TanStack Query |
+| **Universal client** | **Expo SDK 54 + React Native + TypeScript** — one codebase for **iOS, Android, and web** (`/mobile`) |
+| Legacy web dashboard | Next.js (being superseded by Expo web) — `/frontend` |
 | Backend | Python, FastAPI, SQLAlchemy, PostgreSQL |
-| Auth | Clerk |
+| Auth | Clerk (web legacy) · `dev-token` for universal client in development |
 | Storage | AWS S3 (configured, not yet integrated) |
-| AI | Ollama (Qwen3 8B) for cost estimation, recommendations, and design analysis |
+| AI | Ollama (Qwen) for cost estimation, recommendations, and design analysis |
 | Deployment | Docker, Docker Compose |
 
 ---
@@ -23,36 +24,27 @@ BYOH is **not** a contractor marketplace or real estate platform. It's a constru
 
 ```
 byoh/
-├── frontend/                 # Next.js application
-│   ├── app/                  # App Router pages
-│   │   ├── (dashboard)/      # Protected dashboard routes
-│   │   ├── categories/       # Public category pages
-│   │   ├── vendors/          # Public vendor pages
-│   │   └── sign-in/          # Clerk auth pages
-│   ├── components/           # Shared UI components
-│   │   ├── ui/               # Button, Card, Input, Badge, etc.
-│   │   └── layout/           # Navbar, Footer, DashboardNav
-│   ├── features/             # Feature modules (extensible)
-│   ├── hooks/                # Custom React hooks
-│   ├── lib/                  # Utilities and API client
-│   ├── services/             # API service layer
-│   └── types/                # TypeScript type definitions
-│
-├── backend/                  # FastAPI application
-│   └── app/
-│       ├── api/v1/           # REST API routes
-│       ├── auth/             # Clerk JWT authentication
-│       ├── core/             # Config, exceptions
-│       ├── db/               # Database session, seed data
-│       ├── models/           # SQLAlchemy ORM models
-│       ├── repositories/     # Repository pattern (data access)
-│       ├── schemas/          # Pydantic request/response schemas
-│       └── services/         # Business logic layer
-│
-├── docker-compose.yml        # Full stack orchestration
+├── mobile/                   # ★ UNIVERSAL CLIENT — iOS + Android + Web (Expo)
+├── backend/                  # FastAPI — shared API for all clients
+├── frontend/                 # Legacy Next.js dashboard (reference / transition)
+├── docker-compose.yml
 └── README.md
 ```
 
+### Run the universal app (recommended)
+
+```bash
+# Terminal 1 — API
+cd backend && uvicorn app.main:app --reload
+
+# Terminal 2 — UI (web / Android / Expo Go)
+cd mobile && npm install
+npm run web                 # browser
+npm run android             # Android
+npx expo start --tunnel     # iPhone Expo Go
+```
+
+See [`mobile/README.md`](mobile/README.md).
 ---
 
 ## Database Schema
