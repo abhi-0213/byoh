@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
   },
   bar: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(9,9,11,0.88)',
+    backgroundColor: 'rgba(22,19,16,0.88)',
     paddingTop: 6,
     paddingHorizontal: 4,
   },

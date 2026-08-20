@@ -25,9 +25,10 @@ export default function HomeScreen() {
         ) : null}
 
         <FadeUp>
-          <Text style={styles.hello}>What would you like to do today?</Text>
+          <Text style={styles.hello}>Where are you in the build?</Text>
           <Text style={styles.sub}>
-            Wenestu — your AI Architect, Civil Engineer, Interior Designer & Project Manager in one.
+            Pick up your current project, or start planning the next stage — Wenestu keeps track
+            of the details so you don't have to.
           </Text>
         </FadeUp>
 
@@ -37,75 +38,82 @@ export default function HomeScreen() {
               <Ionicons name="notifications" size={16} color={colors.warning} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.reminderTitle}>Waterproof terrace before monsoon</Text>
+              <Text style={styles.reminderTitle}>Waterproof the terrace before monsoon</Text>
               <Text style={styles.reminderBody}>Structure stage · Whitefield villa</Text>
             </View>
           </View>
         </FadeUp>
 
+        {/* One clear next step, not eight equal boxes */}
+        <FadeUp delay={120}>
+          <Link href="/projects/new" asChild>
+            <Pressable style={({ pressed }) => [styles.hero, pressed && styles.heroPressed]}>
+              <View style={styles.heroTab} />
+              <View style={styles.heroRow}>
+                <View style={styles.heroCopy}>
+                  <Text style={styles.heroKicker}>Start here</Text>
+                  <Text style={styles.heroTitle}>Create a new home</Text>
+                  <Text style={styles.heroDesc}>
+                    A short wizard turns your plot, budget and stage into a working construction
+                    roadmap.
+                  </Text>
+                </View>
+                <View style={styles.heroIcon}>
+                  <Ionicons name="arrow-forward" size={20} color={colors.foreground} />
+                </View>
+              </View>
+            </Pressable>
+          </Link>
+        </FadeUp>
+
+        <Text style={styles.gridLabel}>Or jump to</Text>
         <View style={[styles.grid, desktop && styles.gridDesktop]}>
           <ActionCard
-            href="/companion"
-            title="AI Companion Hub"
-            description="21 intelligent modules to avoid costly construction mistakes"
-            icon="hardware-chip"
-            accent="#6366f1"
-            wide={desktop}
-          />
-          <ActionCard
-            href="/projects/new"
-            title="Create New Home"
-            description="Start a guided wizard — auto-generates your construction roadmap"
-            icon="home"
-            accent="#8b5cf6"
-            wide={desktop}
-          />
-          <ActionCard
             href="/projects"
-            title="Continue Existing Project"
+            title="Continue a project"
             description="Pick up where you left off on your build"
             icon="folder-open"
-            accent="#06b6d4"
+            accent={colors.accent}
+            wide={desktop}
+          />
+          <ActionCard
+            href="/companion"
+            title="Ask Wenestu"
+            description="21 modules to catch costly mistakes before they happen"
+            icon="hardware-chip"
+            accent={colors.primary}
             wide={desktop}
           />
           <ActionCard
             href="/companion/forgetting"
-            title="What Am I Forgetting?"
+            title="What am I forgetting?"
             description="Internet conduits, EV charging, waterproofing…"
             icon="bulb"
-            accent="#f59e0b"
+            accent="#C9A15A"
             wide={desktop}
           />
           <ActionCard
             href="/inspiration"
-            title="Dream Gallery"
-            description="Pinterest-style inspiration for every room and style"
+            title="Browse inspiration"
+            description="Real rooms, sorted by style and budget"
             icon="images"
-            accent="#ec4899"
+            accent="#8E7BA6"
             wide={desktop}
           />
           <ActionCard
             href="/projects/new"
-            title="Estimate Construction Cost"
-            description="Choose specific services for a focused estimate"
+            title="Get a quick estimate"
+            description="Choose a few services for a focused cost range"
             icon="calculator"
-            accent="#f97316"
+            accent="#C2694F"
             wide={desktop}
           />
           <ActionCard
             href="/vendors"
-            title="Find Professionals"
-            description="Smart vendor recommendations by stage and budget"
+            title="Find people to hire"
+            description="Vendors ranked by stage, budget and city"
             icon="people"
-            accent="#10b981"
-            wide={desktop}
-          />
-          <ActionCard
-            href="/categories"
-            title="Knowledge Center"
-            description="Materials, permissions, and common mistakes"
-            icon="sparkles"
-            accent="#a855f7"
+            accent="#7FA06B"
             wide={desktop}
           />
         </View>
@@ -113,9 +121,9 @@ export default function HomeScreen() {
         <FadeUp delay={200}>
           <View style={styles.footerNote}>
             <Text style={styles.footerText}>
-              Every feature answers one question:{' '}
+              Stuck on a decision?{' '}
               <Link href="/companion" style={styles.footerLink}>
-                How can we help you avoid expensive mistakes?
+                Talk it through with Wenestu
               </Link>
             </Text>
           </View>
@@ -145,9 +153,9 @@ const styles = StyleSheet.create({
   hello: {
     color: colors.foreground,
     fontFamily: fonts.sansExtra,
-    fontSize: 28,
+    fontSize: 27,
     letterSpacing: -0.6,
-    lineHeight: 34,
+    lineHeight: 33,
   },
   sub: {
     color: colors.muted,
@@ -162,19 +170,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     alignItems: 'center',
-    backgroundColor: 'rgba(245,158,11,0.08)',
-    borderColor: 'rgba(245,158,11,0.2)',
+    backgroundColor: 'rgba(214,164,69,0.08)',
+    borderColor: 'rgba(214,164,69,0.2)',
     borderWidth: 1,
     borderRadius: radii.lg,
     padding: spacing.md,
-    marginBottom: spacing.lg,
+    marginBottom: spacing.md,
   },
   reminderWide: { maxWidth: 720 },
   reminderIcon: {
     width: 36,
     height: 36,
     borderRadius: 10,
-    backgroundColor: 'rgba(245,158,11,0.15)',
+    backgroundColor: 'rgba(214,164,69,0.15)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -184,6 +192,58 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   reminderBody: { color: colors.muted, fontFamily: fonts.sans, fontSize: 12, marginTop: 2 },
+
+  hero: {
+    borderRadius: radii.xl,
+    backgroundColor: colors.cardSolid,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    padding: spacing.lg,
+    marginBottom: spacing.xl,
+    overflow: 'hidden',
+  },
+  heroPressed: { opacity: 0.92, transform: [{ scale: 0.995 }] },
+  heroTab: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 3,
+    backgroundColor: colors.primary,
+  },
+  heroRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  heroCopy: { flex: 1 },
+  heroKicker: {
+    fontFamily: fonts.sansSemi,
+    fontSize: 11,
+    letterSpacing: 1.1,
+    textTransform: 'uppercase',
+    color: colors.primary,
+    marginBottom: 6,
+  },
+  heroTitle: {
+    fontFamily: fonts.sansExtra,
+    fontSize: 21,
+    letterSpacing: -0.4,
+    color: colors.foreground,
+    marginBottom: 6,
+  },
+  heroDesc: { fontFamily: fonts.sans, fontSize: 13.5, lineHeight: 20, color: colors.muted },
+  heroIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 14,
+    backgroundColor: colors.primaryMuted,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  gridLabel: {
+    fontFamily: fonts.sansBold,
+    fontSize: 14,
+    color: colors.muted,
+    marginBottom: 12,
+  },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   gridDesktop: { gap: 16 },
   footerNote: {
@@ -191,7 +251,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: 'rgba(20,20,22,0.8)',
+    backgroundColor: colors.card,
     padding: spacing.md,
     alignItems: 'center',
   },

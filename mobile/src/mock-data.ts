@@ -1,18 +1,18 @@
 import type { Category, CompanionModule, Project, Vendor } from './types';
 
 export const COMPANION_MODULES: CompanionModule[] = [
-  { id: 'roadmap', title: 'AI Home Roadmap', description: 'Permissions to handover', icon: 'map', scope: 'project', colors: ['#6366f1', '#7c3aed'] },
-  { id: 'reminders', title: 'AI Reminders', description: 'Alerts before costly mistakes', icon: 'notifications', scope: 'project', colors: ['#f59e0b', '#ea580c'] },
-  { id: 'forgetting', title: 'What Am I Forgetting?', description: 'Missed items checklist', icon: 'bulb', scope: 'global', colors: ['#fbbf24', '#eab308'] },
-  { id: 'calculators', title: 'Material Calculator', description: 'Tiles, paint, wiring quantities', icon: 'calculator', scope: 'global', colors: ['#06b6d4', '#2563eb'] },
-  { id: 'inspect', title: 'AI Quality Inspector', description: 'Site photo quality analysis', icon: 'scan', scope: 'project', colors: ['#a855f7', '#d946ef'] },
-  { id: 'health', title: 'Home Health Score', description: 'Budget, timeline & quality', icon: 'pulse', scope: 'project', colors: ['#22c55e', '#059669'] },
-  { id: 'budget', title: 'Budget Optimizer', description: 'Save without cutting quality', icon: 'cash', scope: 'project', colors: ['#84cc16', '#16a34a'] },
-  { id: 'vastu', title: 'Vastu Assistant', description: 'Floor plan Vastu analysis', icon: 'compass', scope: 'project', colors: ['#eab308', '#d97706'] },
-  { id: 'vendors', title: 'Smart Vendor Match', description: 'By stage, budget & city', icon: 'people', scope: 'project', colors: ['#059669', '#15803d'] },
-  { id: 'knowledge', title: 'Knowledge Center', description: 'Materials & permissions', icon: 'school', scope: 'global', colors: ['#2563eb', '#4338ca'] },
-  { id: 'dream', title: 'Dream Gallery', description: 'Inspiration by room & style', icon: 'images', scope: 'global', colors: ['#ec4899', '#f43f5e'] },
-  { id: 'quotes', title: 'Quote Analyzer', description: 'Spot hidden charges', icon: 'document-text', scope: 'project', colors: ['#f43f5e', '#db2777'] },
+  { id: 'roadmap', title: 'AI Home Roadmap', description: 'Permissions to handover', icon: 'map', scope: 'project', colors: ['#D97847', '#BD5C31'] },
+  { id: 'reminders', title: 'AI Reminders', description: 'Alerts before costly mistakes', icon: 'notifications', scope: 'project', colors: ['#D6A445', '#B9852E'] },
+  { id: 'forgetting', title: 'What Am I Forgetting?', description: 'Missed items checklist', icon: 'bulb', scope: 'global', colors: ['#C9A15A', '#A9813C'] },
+  { id: 'calculators', title: 'Material Calculator', description: 'Tiles, paint, wiring quantities', icon: 'calculator', scope: 'global', colors: ['#5B9C90', '#457F75'] },
+  { id: 'inspect', title: 'AI Quality Inspector', description: 'Site photo quality analysis', icon: 'scan', scope: 'project', colors: ['#8E7BA6', '#6E5C87'] },
+  { id: 'health', title: 'Home Health Score', description: 'Budget, timeline & quality', icon: 'pulse', scope: 'project', colors: ['#6BAB7C', '#4E8B5F'] },
+  { id: 'budget', title: 'Budget Optimizer', description: 'Save without cutting quality', icon: 'cash', scope: 'project', colors: ['#7FA06B', '#5F8250'] },
+  { id: 'vastu', title: 'Vastu Assistant', description: 'Floor plan Vastu analysis', icon: 'compass', scope: 'project', colors: ['#B98A3E', '#96702F'] },
+  { id: 'vendors', title: 'Smart Vendor Match', description: 'By stage, budget & city', icon: 'people', scope: 'project', colors: ['#5E88A6', '#446C87'] },
+  { id: 'knowledge', title: 'Knowledge Center', description: 'Materials & permissions', icon: 'school', scope: 'global', colors: ['#5E88A6', '#3E5F76'] },
+  { id: 'dream', title: 'Dream Gallery', description: 'Inspiration by room & style', icon: 'images', scope: 'global', colors: ['#C2694F', '#A14F39'] },
+  { id: 'quotes', title: 'Quote Analyzer', description: 'Spot hidden charges', icon: 'document-text', scope: 'project', colors: ['#8E7BA6', '#6E5C87'] },
 ];
 
 export const MOCK_PROJECTS: Project[] = [

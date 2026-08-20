@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FadeUp } from '@/motion';
+import { BrandMark } from '@/components/BrandMark';
 
 /** Centered dark card on atmospheric gradient — Clerk parity, elevated craft */
 export function AuthScreen({
@@ -30,7 +31,7 @@ export function AuthScreen({
   return (
     <View style={styles.root}>
       <LinearGradient
-        colors={['rgba(99,102,241,0.28)', 'rgba(9,9,11,0.2)', '#09090b']}
+        colors={['rgba(217,120,71,0.22)', 'rgba(22,19,16,0.2)', colors.background]}
         locations={[0, 0.45, 1]}
         style={StyleSheet.absoluteFill}
       />
@@ -47,13 +48,7 @@ export function AuthScreen({
         >
           <FadeUp>
             <Pressable onPress={() => router.replace('/')} style={styles.brandRow}>
-              <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.logo}>
-                <Text style={styles.logoText}>B</Text>
-              </LinearGradient>
-              <View>
-                <Text style={styles.brand}>BYOH</Text>
-                <Text style={styles.brandSub}>Build Your Own Home</Text>
-              </View>
+              <BrandMark size="md" />
             </Pressable>
           </FadeUp>
 
@@ -85,16 +80,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     marginBottom: spacing.xl,
   },
-  logo: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  logoText: { color: '#fff', fontFamily: fonts.brand, fontSize: 18 },
-  brand: { color: '#fff', fontFamily: fonts.brand, fontSize: 22, letterSpacing: -0.3 },
-  brandSub: { color: colors.muted, fontFamily: fonts.sans, fontSize: 11, marginTop: 1 },
   card: {
     width: '100%',
     maxWidth: 400,

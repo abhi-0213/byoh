@@ -1,4 +1,5 @@
 import { useAuth } from '@/auth';
+import { BrandMark } from '@/components/BrandMark';
 import { FadeUp, RevealMedia } from '@/motion';
 import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
@@ -22,23 +23,23 @@ const CRAFT = require('../assets/brand/interior-craft.png');
 const features = [
   {
     icon: 'sparkles' as const,
-    title: 'AI Home Advisor',
-    description: 'Cost estimates, design guidance, and construction decisions — powered by Wenestu.',
+    title: 'Ask before you regret it',
+    description: 'Wenestu flags the costly calls — wiring, waterproofing, layout — before they\'re poured in concrete.',
   },
   {
     icon: 'people' as const,
-    title: 'Verified Professionals',
-    description: 'Background-checked vendors across 19+ home construction categories.',
+    title: 'Vendors who show up',
+    description: 'Every professional is background-checked, across 19+ construction categories.',
   },
   {
     icon: 'calculator' as const,
-    title: 'Smart Budget Planning',
-    description: 'Track spend, progress, and upcoming tasks across every stage of the build.',
+    title: 'A budget that holds',
+    description: 'See what you\'ve spent, what\'s left, and what\'s next — no spreadsheet required.',
   },
   {
     icon: 'shield-checkmark' as const,
-    title: 'Trusted Marketplace',
-    description: 'Book with confidence — reviews, ratings, and transparent pricing.',
+    title: 'Nothing hidden',
+    description: 'Real reviews, real pricing, and a paper trail for every booking.',
   },
 ];
 
@@ -110,7 +111,7 @@ export default function LandingScreen() {
             <Image source={HERO} style={StyleSheet.absoluteFill} contentFit="cover" transition={400} />
           </RevealMedia>
           <LinearGradient
-            colors={['rgba(5,5,6,0.55)', 'rgba(5,5,6,0.35)', 'rgba(9,9,11,0.92)', '#09090b']}
+            colors={['rgba(16,13,10,0.55)', 'rgba(16,13,10,0.35)', 'rgba(22,19,16,0.92)', colors.background]}
             locations={[0, 0.35, 0.78, 1]}
             style={StyleSheet.absoluteFill}
           />
@@ -136,14 +137,15 @@ export default function LandingScreen() {
             </FadeUp>
             <FadeUp delay={280}>
               <Text style={[styles.lead, desktop && styles.leadLg]}>
-                Design, estimate, and complete your home with AI guidance and verified professionals.
+                Plan the build, catch the mistakes early, and hire people who actually turn up —
+                all in one place.
               </Text>
             </FadeUp>
             <FadeUp delay={380}>
               <View style={[styles.ctaRow, desktop && styles.ctaRowDesktop]}>
                 <Link href={signedIn ? '/projects/new' : '/sign-up'} asChild>
                   <Pressable style={styles.ctaPrimaryWrap}>
-                    <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
+                    <LinearGradient colors={[colors.primary, colors.primaryStrong]} style={styles.ctaPrimary}>
                       <Text style={styles.ctaPrimaryText}>Start Your Project</Text>
                       <Ionicons name="arrow-forward" size={16} color="#fff" />
                     </LinearGradient>
@@ -164,12 +166,12 @@ export default function LandingScreen() {
         {/* Craft visual + one purpose */}
         <View style={[styles.section, desktop && styles.sectionDesktop]}>
           <FadeUp>
-            <Text style={styles.sectionEyebrow}>The craft</Text>
+            <Text style={styles.sectionEyebrow}>Why BYOH</Text>
             <Text style={[styles.sectionTitle, desktop && styles.sectionTitleLg]}>
-              Everything you need to build
+              Most delays aren't bad luck
             </Text>
             <Text style={styles.sectionSub}>
-              From planning to completion — one platform for the entire journey.
+              They're decisions nobody flagged in time. We built BYOH to catch those first.
             </Text>
           </FadeUp>
 
@@ -263,12 +265,12 @@ export default function LandingScreen() {
           <FadeUp>
             <View style={styles.closing}>
               <Text style={styles.closingBrand}>BYOH</Text>
-              <Text style={styles.closingTitle}>Ready to build?</Text>
+              <Text style={styles.closingTitle}>Ready to break ground?</Text>
               <Text style={styles.closingSub}>
-                Join homeowners planning smarter with Wenestu.
+                Start with the wizard — it takes less time than reading this page.
               </Text>
               <Pressable onPress={() => router.push('/sign-up')} style={styles.ctaPrimaryWrap}>
-                <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.ctaPrimary}>
+                <LinearGradient colors={[colors.primary, colors.primaryStrong]} style={styles.ctaPrimary}>
                   <Text style={styles.ctaPrimaryText}>Get Started Free</Text>
                 </LinearGradient>
               </Pressable>
@@ -297,9 +299,7 @@ function LandingNav({
     <View style={[styles.nav, { paddingTop: topInset }]}>
       <View style={styles.navInner}>
         <View style={styles.navBrand}>
-          <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navLogo}>
-            <Text style={styles.navLogoText}>B</Text>
-          </LinearGradient>
+          <BrandMark size="sm" showWordmark={false} />
           <Text style={styles.navBrandText}>BYOH</Text>
         </View>
 
@@ -325,7 +325,7 @@ function LandingNav({
               </Link>
               <Link href="/sign-up" asChild>
                 <Pressable>
-                  <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.navCta}>
+                  <LinearGradient colors={[colors.primary, colors.primaryStrong]} style={styles.navCta}>
                     <Text style={styles.navCtaText}>Get Started</Text>
                   </LinearGradient>
                 </Pressable>
@@ -347,9 +347,9 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 50,
-    backgroundColor: 'rgba(9,9,11,0.45)',
+    backgroundColor: 'rgba(22,19,16,0.5)',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: 'rgba(255,255,255,0.08)',
+    borderBottomColor: colors.border,
     ...(Platform.OS === 'web' ? ({ backdropFilter: 'blur(16px)' } as object) : {}),
   },
   navInner: {
@@ -363,25 +363,17 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   navBrand: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  navLogo: {
-    width: 34,
-    height: 34,
-    borderRadius: 11,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  navLogoText: { color: '#fff', fontFamily: fonts.brand, fontSize: 15 },
   navBrandText: {
-    color: '#fff',
+    color: colors.foreground,
     fontFamily: fonts.brand,
     fontSize: 20,
     letterSpacing: -0.4,
   },
   navLinks: { flexDirection: 'row', gap: 28 },
-  navLink: { color: '#a1a1aa', fontFamily: fonts.sansMedium, fontSize: 14 },
+  navLink: { color: colors.muted, fontFamily: fonts.sansMedium, fontSize: 14 },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   navTextBtn: { paddingHorizontal: 10, paddingVertical: 8 },
-  navTextBtnLabel: { color: '#d4d4d8', fontFamily: fonts.sansSemi, fontSize: 14 },
+  navTextBtnLabel: { color: colors.foreground, fontFamily: fonts.sansSemi, fontSize: 14 },
   navCta: { paddingHorizontal: 16, paddingVertical: 10, borderRadius: radii.sm },
   navCtaText: { color: '#fff', fontFamily: fonts.sansBold, fontSize: 13 },
   navGhostBtn: {
@@ -420,7 +412,7 @@ const styles = StyleSheet.create({
     color: colors.white,
   },
   headlineLg: { fontSize: 68, lineHeight: 72, letterSpacing: -2 },
-  headlineAccent: { color: '#c4b5fd' },
+  headlineAccent: { color: colors.primaryHover },
   lead: {
     marginTop: 18,
     fontFamily: fonts.sans,
@@ -542,7 +534,7 @@ const styles = StyleSheet.create({
   stepNum: {
     fontFamily: fonts.brand,
     fontSize: 32,
-    color: 'rgba(129,140,248,0.35)',
+    color: 'rgba(217,120,71,0.32)',
     marginBottom: 12,
   },
   stepTitle: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.foreground, marginBottom: 6 },
@@ -557,11 +549,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
   },
-  catText: { color: '#d4d4d8', fontFamily: fonts.sansMedium, fontSize: 13 },
+  catText: { color: colors.foreground, fontFamily: fonts.sansMedium, fontSize: 13 },
   catChipAccent: {
     borderRadius: radii.sm,
     borderWidth: 1,
-    borderColor: 'rgba(129,140,248,0.35)',
+    borderColor: 'rgba(217,120,71,0.35)',
     backgroundColor: colors.primaryMuted,
     paddingHorizontal: 14,
     paddingVertical: 10,
@@ -582,7 +574,7 @@ const styles = StyleSheet.create({
     fontFamily: fonts.sans,
     fontSize: 15,
     lineHeight: 23,
-    color: '#e4e4e7',
+    color: colors.foreground,
     marginBottom: 18,
   },
   quoteName: { fontFamily: fonts.sansBold, fontSize: 14, color: colors.foreground },
@@ -591,8 +583,8 @@ const styles = StyleSheet.create({
   closing: {
     borderRadius: radii.xxl,
     borderWidth: 1,
-    borderColor: 'rgba(129,140,248,0.22)',
-    backgroundColor: 'rgba(99,102,241,0.08)',
+    borderColor: 'rgba(217,120,71,0.22)',
+    backgroundColor: colors.primaryMuted,
     paddingVertical: 48,
     paddingHorizontal: 28,
     alignItems: 'center',
@@ -621,7 +613,7 @@ const styles = StyleSheet.create({
 
   footer: {
     textAlign: 'center',
-    color: '#52525b',
+    color: 'rgba(245,239,228,0.35)',
     fontFamily: fonts.sans,
     fontSize: 12,
     paddingBottom: 28,

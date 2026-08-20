@@ -59,7 +59,7 @@ export default function SignUpScreen() {
       />
 
       <Pressable onPress={submit} style={styles.submitWrap}>
-        <LinearGradient colors={['#6366f1', '#7c3aed']} style={styles.submit}>
+        <LinearGradient colors={[colors.primary, colors.primaryStrong]} style={styles.submit}>
           <Text style={styles.submitText}>Continue</Text>
         </LinearGradient>
       </Pressable>
@@ -83,7 +83,7 @@ function Field(props: {
         value={props.value}
         onChangeText={props.onChangeText}
         placeholder={props.placeholder}
-        placeholderTextColor="#71717a"
+        placeholderTextColor={colors.muted}
         secureTextEntry={props.secureTextEntry}
         keyboardType={props.keyboardType}
         autoCapitalize={props.autoCapitalize}
@@ -109,14 +109,14 @@ const styles = StyleSheet.create({
   divider: { flexDirection: 'row', alignItems: 'center', gap: 12, marginVertical: 18 },
   line: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   or: {
-    color: '#71717a',
+    color: colors.muted,
     fontSize: 11,
     fontFamily: fonts.sansSemi,
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
   field: { gap: 6, marginBottom: 14 },
-  label: { color: '#e4e4e7', fontFamily: fonts.sansSemi, fontSize: 13 },
+  label: { color: colors.foreground, fontFamily: fonts.sansSemi, fontSize: 13 },
   input: {
     backgroundColor: colors.ink,
     borderWidth: 1,

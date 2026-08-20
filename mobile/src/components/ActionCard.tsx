@@ -1,6 +1,5 @@
 import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -9,21 +8,21 @@ type Props = {
   title: string;
   description: string;
   icon: keyof typeof Ionicons.glyphMap;
-  /** Soft accent blob color — matches web ActionCard, not a full fill */
+  /** Tab colour + icon tint — a small identifying detail, not a full glow */
   accent?: string;
   wide?: boolean;
 };
 
 /**
- * Quiet solid cards like frontend ActionCard — icon chip + title + description.
- * Avoids loud full-bleed gradient tiles.
+ * A quiet card with a coloured tab along the top edge, like a labelled
+ * folder — not a glowing gradient blob in the corner.
  */
 export function ActionCard({
   href,
   title,
   description,
   icon,
-  accent = '#6366f1',
+  accent = colors.primary,
   wide = false,
 }: Props) {
   return (
@@ -36,17 +35,10 @@ export function ActionCard({
         ]}
       >
         <View style={[styles.card, wide ? styles.cardWide : null]}>
-          <LinearGradient
-            colors={[accent, 'transparent']}
-            style={styles.blob}
-            start={{ x: 1, y: 0 }}
-            end={{ x: 0.2, y: 1 }}
-          />
+          <View style={[styles.tab, { backgroundColor: accent }]} />
           <View style={styles.top}>
-            <View style={styles.iconWrap}>
-              <Ionicons name={icon} size={18} color={colors.primary} />
-            </View>
-            <Ionicons name="arrow-forward" size={16} color={colors.muted} />
+            <Ionicons name={icon} size={17} color={accent} />
+            <Ionicons name="arrow-forward" size={14} color={colors.muted} />
           </View>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.desc}>{description}</Text>
@@ -71,6 +63,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radii.lg,
     padding: spacing.md,
+    paddingTop: spacing.md + 3,
     minHeight: 148,
     backgroundColor: colors.cardSolid,
     borderWidth: 1,
@@ -81,29 +74,21 @@ const styles = StyleSheet.create({
   cardWide: {
     minHeight: 168,
     padding: spacing.lg,
+    paddingTop: spacing.lg + 3,
   },
-  blob: {
+  tab: {
     position: 'absolute',
-    right: -40,
-    top: -40,
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    opacity: 0.22,
+    top: 0,
+    left: 14,
+    width: 28,
+    height: 3,
+    borderRadius: 2,
   },
   top: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 4,
-  },
-  iconWrap: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: colors.primaryMuted,
     alignItems: 'center',
-    justifyContent: 'center',
+    marginBottom: 2,
   },
   title: {
     color: colors.foreground,

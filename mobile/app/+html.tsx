@@ -31,8 +31,8 @@ const rootStyles = `
 html, body, #root {
   height: 100%;
   margin: 0;
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: #161310;
+  color: #F5EFE4;
 }
 body {
   overflow: auto;
@@ -45,6 +45,6 @@ body {
   display: flex;
 }
 ::selection {
-  background: rgba(129, 140, 248, 0.35);
+  background: rgba(217, 120, 71, 0.35);
 }
 `;

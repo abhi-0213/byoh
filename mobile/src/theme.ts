@@ -1,28 +1,48 @@
 import { Platform, TextStyle } from 'react-native';
 
-/** BYOH dark design tokens — aligned with frontend/app/globals.css */
+/**
+ * BYOH "site office" design tokens — warm, material, hand-built.
+ *
+ * Reference points instead of a generic tech palette: a terracotta roof
+ * tile as the primary accent, a surveyor's-ink teal as the secondary,
+ * and a warm charcoal (not blue-black) borrowed from raw timber rather
+ * than a screen-glow gradient. Aligned with frontend/app/globals.css.
+ */
 export const colors = {
-  background: '#09090b',
-  foreground: '#fafafa',
-  card: 'rgba(255,255,255,0.04)',
-  cardSolid: '#141416',
-  border: 'rgba(255,255,255,0.08)',
-  borderStrong: 'rgba(255,255,255,0.14)',
-  primary: '#818cf8',
-  primaryStrong: '#6366f1',
-  primaryHover: '#a5b4fc',
-  primaryMuted: 'rgba(129,140,248,0.14)',
-  accent: '#a78bfa',
-  accentStrong: '#8b5cf6',
-  muted: '#a1a1aa',
-  mutedBg: '#18181b',
-  success: '#10b981',
-  warning: '#f59e0b',
-  danger: '#ef4444',
+  background: '#161310',
+  foreground: '#F5EFE4',
+  card: 'rgba(245,239,228,0.045)',
+  cardSolid: '#1E1A15',
+  border: 'rgba(245,239,228,0.09)',
+  borderStrong: 'rgba(245,239,228,0.16)',
+  primary: '#D97847',
+  primaryStrong: '#BD5C31',
+  primaryHover: '#EA9A6C',
+  primaryMuted: 'rgba(217,120,71,0.16)',
+  accent: '#5B9C90',
+  accentStrong: '#457F75',
+  accentMuted: 'rgba(91,156,144,0.16)',
+  muted: '#A99D8B',
+  mutedBg: '#1C1812',
+  success: '#6BAB7C',
+  warning: '#D6A445',
+  danger: '#D96652',
   white: '#ffffff',
   black: '#000000',
-  ink: '#050506',
+  ink: '#100D0A',
 } as const;
+
+/** A curated, muted palette for one-off tags/blobs — never the primary brand hue. */
+export const swatches = [
+  '#D97847', // terracotta
+  '#5B9C90', // ink teal
+  '#C9A15A', // brass
+  '#8E7BA6', // dusty plum
+  '#7FA06B', // moss
+  '#C2694F', // brick
+  '#5E88A6', // slate blue
+  '#B98A3E', // ochre
+] as const;
 
 export const spacing = {
   xs: 4,

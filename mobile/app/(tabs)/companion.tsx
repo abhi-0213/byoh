@@ -5,7 +5,6 @@ import { useIsDesktop } from '@/layout';
 import { COMPANION_MODULES } from '@/mock-data';
 import { colors, fonts, radii, spacing } from '@/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -34,8 +33,8 @@ export default function CompanionScreen() {
           <Text style={styles.kicker}>Wenestu</Text>
           <Text style={styles.title}>AI Companion Hub</Text>
           <Text style={styles.sub}>
-            Your AI Architect, Civil Engineer, Interior Designer & Project Manager — helping you
-            avoid costly mistakes.
+            Twelve focused modules — each one built around a single question a homeowner usually
+            asks too late.
           </Text>
         </FadeUp>
 
@@ -43,9 +42,9 @@ export default function CompanionScreen() {
           <View style={styles.banner}>
             <Ionicons name="sparkles" size={18} color={colors.primary} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.bannerTitle}>The operating system for building your home</Text>
+              <Text style={styles.bannerTitle}>Not a chatbot — a checklist that thinks</Text>
               <Text style={styles.bannerBody}>
-                Every module answers one question: how do we help you make better decisions?
+                Every module here exists to catch one specific, expensive mistake before it's made.
               </Text>
             </View>
           </View>
@@ -68,22 +67,17 @@ export default function CompanionScreen() {
                 }}
                 style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
               >
-                <LinearGradient
-                  colors={[mod.colors[0], 'transparent']}
-                  style={styles.blob}
-                  start={{ x: 1, y: 0 }}
-                  end={{ x: 0, y: 1 }}
-                />
-                <View style={styles.iconChip}>
+                <View style={[styles.tab, { backgroundColor: mod.colors[0] }]} />
+                <View style={styles.cardTop}>
                   <Ionicons
                     name={iconMap[mod.icon] ?? 'sparkles'}
-                    size={18}
-                    color={colors.primary}
+                    size={17}
+                    color={mod.colors[0]}
                   />
+                  <Text style={styles.scope}>{mod.scope}</Text>
                 </View>
                 <Text style={styles.cardTitle}>{mod.title}</Text>
                 <Text style={styles.cardDesc}>{mod.description}</Text>
-                <Text style={styles.scope}>{mod.scope}</Text>
               </Pressable>
             </FadeUp>
           ))}
@@ -124,7 +118,7 @@ const styles = StyleSheet.create({
     borderRadius: radii.lg,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: 'rgba(99,102,241,0.06)',
+    backgroundColor: colors.primaryMuted,
     marginBottom: spacing.xl,
   },
   bannerTitle: {
@@ -147,6 +141,7 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radii.lg,
     padding: spacing.md,
+    paddingTop: spacing.md + 3,
     minHeight: 148,
     backgroundColor: colors.cardSolid,
     borderWidth: 1,
@@ -155,23 +150,19 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   cardPressed: { opacity: 0.9, transform: [{ scale: 0.985 }] },
-  blob: {
+  tab: {
     position: 'absolute',
-    right: -36,
-    top: -36,
-    width: 110,
-    height: 110,
-    borderRadius: 55,
-    opacity: 0.25,
+    top: 0,
+    left: 14,
+    width: 28,
+    height: 3,
+    borderRadius: 2,
   },
-  iconChip: {
-    width: 36,
-    height: 36,
-    borderRadius: 11,
-    backgroundColor: colors.primaryMuted,
+  cardTop: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 6,
+    justifyContent: 'space-between',
+    marginBottom: 4,
   },
   cardTitle: {
     color: colors.foreground,
@@ -186,10 +177,9 @@ const styles = StyleSheet.create({
     lineHeight: 17,
   },
   scope: {
-    marginTop: 6,
-    color: colors.primary,
+    color: colors.muted,
     fontFamily: fonts.sansSemi,
-    fontSize: 10,
+    fontSize: 9,
     textTransform: 'uppercase',
     letterSpacing: 0.6,
   },
